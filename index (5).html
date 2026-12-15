@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>สงครามโอเดซี — ODYSSEY: WAR OF THE GODS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+<style>
+:root {
+  --aegean: #164e63;
+  --aegean-deep: #0b2538;
+  --navy: #0a1929;
+  --marble: #f8f5ef;
+  --marble-warm: #efe8da;
+  --surface: #ffffff;
+  --gold: #c9973b;
+  --gold-bright: #e5be67;
+  --gold-dark: #8c631c;
+  --bronze: #7c5230;
+  --terracotta: #b84a32;
+  --olive: #4c6b42;
+  --ink: #1a232e;
+  --muted: #5a6776;
+  --border: #d8ccb8;
+  --shadow: 0 8px 24px rgba(10, 25, 41, 0.16);
+  --radius: 14px;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 0%, #163b54 0%, var(--navy) 65%);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font-family: inherit; }
+.hidden { display: none !important; }
+
+/* Greek Meander Accent */
+.meander-bar {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-dark) 12px 16px, transparent 16px 20px);
+  opacity: 0.85;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(180deg, rgba(10,25,41,0.97), rgba(14,38,58,0.94));
+  border-bottom: 2px solid var(--gold);
+  color: var(--marble);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.brand-lockup { display: flex; align-items: center; gap: 10px; }
+.brand-crest {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold-dark));
+  border: 2px solid #fff3d1;
+  display: grid; place-items: center; font-size: 18px; color: var(--navy); font-weight: 900;
+  box-shadow: 0 0 12px rgba(229,190,103,0.45);
+}
+.brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; color: #fff8e7; }
+.brand-sub { font-family: var(--font-display); font-size: 10px; letter-spacing: 1.8px; color: var(--gold-bright); }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.room-pill {
+  background: rgba(201,151,59,0.2); border: 1px solid var(--gold); color: var(--gold-bright);
+  padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 10px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+  min-height: 40px;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #1c1304; border-color: #f3d792; box-shadow: 0 3px 10px rgba(201,151,59,0.35);
+}
+.btn-gold:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-aegean {
+  background: linear-gradient(180deg, #1d647e, var(--aegean));
+  color: #fff; border-color: #2f83a1;
+}
+.btn-aegean:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-crimson {
+  background: linear-gradient(180deg, #cf583d, var(--terracotta));
+  color: #fff; border-color: #e2785f;
+}
+.btn-ghost {
+  background: rgba(255,255,255,0.08); color: var(--marble); border-color: rgba(229,190,103,0.4);
+}
+.btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.16); }
+.btn-marble {
+  background: var(--marble); color: var(--ink); border-color: var(--border);
+}
+.btn-marble:hover:not(:disabled) { background: var(--marble-warm); }
+.btn-sm { padding: 6px 11px; font-size: 12px; min-height: 32px; border-radius: 8px; }
+
+/* Panels & Screens */
+.screen { max-width: 1280px; margin: 0 auto; padding: 16px; }
+.marble-card {
+  background: linear-gradient(160deg, #fcfaf5 0%, #f1e9da 100%);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  color: var(--ink);
+}
+.dark-card {
+  background: linear-gradient(160deg, rgba(16,42,66,0.95), rgba(10,25,41,0.96));
+  border: 1px solid rgba(201,151,59,0.55);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  color: var(--marble);
+}
+
+/* Main Menu Hero */
+.hero-wrap {
+  max-width: 860px; margin: 20px auto; text-align: center;
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(229,190,103,0.22), transparent 60%),
+              linear-gradient(170deg, #102a43 0%, #091726 100%);
+  border: 2px solid var(--gold); border-radius: 20px; padding: 34px 22px;
+  color: var(--marble); box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.hero-badge {
+  display: inline-block; padding: 4px 14px; border-radius: 999px;
+  border: 1px solid var(--gold); background: rgba(201,151,59,0.15);
+  color: var(--gold-bright); font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px;
+}
+.hero-title-th {
+  font-size: clamp(32px, 6vw, 52px); font-weight: 800; line-height: 1.15;
+  background: linear-gradient(180deg, #fff8e1 0%, var(--gold-bright) 55%, var(--gold) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-title-en {
+  font-family: var(--font-display); font-size: clamp(13px, 2.2vw, 19px);
+  letter-spacing: 4px; color: var(--gold-bright); margin-top: 6px; margin-bottom: 16px;
+}
+.hero-lore {
+  max-width: 620px; margin: 0 auto 24px; font-size: 14px; color: #d7e2ec;
+}
+.pantheon-row {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.god-chip {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(229,190,103,0.3);
+  border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f3e6c8;
+}
+.mode-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px; max-width: 660px; margin: 0 auto 18px;
+}
+.mode-card {
+  background: rgba(255,255,255,0.06); border: 1.5px solid rgba(229,190,103,0.45);
+  border-radius: 14px; padding: 18px; text-align: left; cursor: pointer;
+  transition: all 0.18s ease; color: var(--marble);
+}
+.mode-card:hover { background: rgba(201,151,59,0.16); border-color: var(--gold-bright); transform: translateY(-2px); }
+.mode-card h3 { font-size: 17px; color: var(--gold-bright); margin-bottom: 6px; }
+.mode-card p { font-size: 13px; color: #cdd9e5; }
+
+/* Setup & Lobby Forms */
+.setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 13px; font-weight: 700; color: var(--bronze); }
+.input, .select {
+  padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: #fff; color: var(--ink); font-size: 14px;
+}
+.input:focus, .select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.seg-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg-btn {
+  flex: 1; min-width: 72px; padding: 9px 10px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+  font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.seg-btn.active { background: var(--aegean); color: #fff; border-color: var(--aegean); }
+.commander-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px; margin-top: 10px;
+}
+.cmd-card {
+  background: #fff; border: 2px solid var(--border); border-radius: 12px;
+  padding: 11px; cursor: pointer; transition: all 0.15s ease; text-align: left;
+}
+.cmd-card:hover { border-color: var(--gold); }
+.cmd-card.selected { border-color: var(--aegean); background: #eef7fa; box-shadow: 0 0 0 2px rgba(22,78,99,0.2); }
+.cmd-card h4 { font-size: 14px; color: var(--aegean-deep); margin-bottom: 4px; }
+.cmd-card p { font-size: 12px; color: var(--muted); }
+
+/* Main Game Layout */
+.game-layout {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  max-width: 1360px; margin: 0 auto; padding: 10px 12px 24px;
+}
+@media (min-width: 980px) {
+  .game-layout { grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.95fr); align-items: start; }
+}
+
+/* Player Strip */
+.players-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px; margin-bottom: 10px;
+}
+.p-chip {
+  background: rgba(16,42,66,0.92); border: 1.5px solid rgba(229,190,103,0.35);
+  border-radius: 12px; padding: 8px 10px; color: var(--marble);
+  display: flex; flex-direction: column; gap: 4px; transition: all 0.2s;
+}
+.p-chip.active-turn {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(229,190,103,0.35), 0 4px 14px rgba(0,0,0,0.3);
+  background: linear-gradient(160deg, rgba(28,67,99,0.98), rgba(14,38,58,0.98));
+}
+.p-chip.done { opacity: 0.72; }
+.p-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.p-name { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid #fff; }
+.p-stats { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: #cbd8e3; }
+.sword-badge {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #1c1304; font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+}
+
+/* Map Container */
+.map-shell {
+  background: linear-gradient(180deg, #0d2c44, #091d2e);
+  border: 2px solid var(--gold); border-radius: 16px;
+  padding: 8px; box-shadow: var(--shadow); position: relative;
+}
+.map-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 4px 6px 8px; color: var(--marble); font-size: 12px;
+}
+.phase-pill {
+  background: rgba(201,151,59,0.22); border: 1px solid var(--gold);
+  color: var(--gold-bright); padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+}
+.map-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #c7d6e2; }
+.map-svg { width: 100%; height: auto; display: block; border-radius: 11px; background: #0f3b57; touch-action: manipulation; }
+
+/* SVG Territory States */
+.terr-node { cursor: pointer; transition: filter 0.16s ease; }
+.terr-node:hover { filter: brightness(1.08); }
+.terr-selectable .terr-ring { stroke: #ffd86b !important; stroke-width: 4 !important; animation: pulseRing 1.2s infinite; }
+.terr-selected .terr-ring { stroke: #ffffff !important; stroke-width: 5 !important; }
+.terr-battle .terr-ring { stroke: #ff6b4a !important; stroke-width: 5 !important; animation: pulseRing 0.8s infinite; }
+.terr-resolved { opacity: 0.8; }
+@keyframes pulseRing {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255,216,107,0.8)); }
+  50% { filter: drop-shadow(0 0 10px rgba(255,216,107,1)); }
+}
+
+/* Action Sidebar */
+.sidebar-stack { display: flex; flex-direction: column; gap: 12px; }
+.section-h {
+  font-size: 15px; font-weight: 800; color: var(--aegean-deep);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1.5px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+}
+.dark-card .section-h { color: var(--gold-bright); border-bottom-color: rgba(229,190,103,0.3); }
+
+/* Dice UI */
+.dice-stage { display: flex; justify-content: center; gap: 12px; margin: 12px 0; }
+.die-box {
+  width: 64px; height: 64px; border-radius: 14px;
+  background: linear-gradient(145deg, #fffdf8, #e9dec9);
+  border: 2.5px solid var(--bronze);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.22), inset 0 2px 4px rgba(255,255,255,0.9);
+  display: grid; place-items: center; font-size: 28px; font-weight: 900; color: var(--navy);
+  user-select: none; position: relative; transition: all 0.16s ease;
+}
+.die-box.rolling { animation: diceShake 0.35s ease; }
+.die-box.in-pair {
+  background: linear-gradient(145deg, #fff3cc, #e5be67);
+  border-color: var(--gold-dark); transform: translateY(-4px);
+}
+.die-box.single-die {
+  background: linear-gradient(145deg, #e0f2f7, #9bd0e0);
+  border-color: var(--aegean);
+}
+.die-tag {
+  position: absolute; bottom: -10px; font-size: 9px; font-weight: 800;
+  padding: 1px 6px; border-radius: 999px; background: var(--navy); color: #fff;
+}
+@keyframes diceShake {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-12deg) scale(1.08); }
+  50% { transform: rotate(10deg) scale(0.95); }
+  75% { transform: rotate(-6deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.group-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+.group-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: #fff; cursor: pointer; font-size: 13px; text-align: left;
+}
+.group-opt:hover { border-color: var(--gold); }
+.group-opt.selected { border-color: var(--aegean); background: #e8f5f9; box-shadow: 0 0 0 2px rgba(22,78,99,0.18); }
+
+/* Tactical Cards */
+.cards-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.t-card {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 11px;
+  padding: 10px 12px; text-align: left; cursor: pointer; transition: all 0.15s ease;
+}
+.t-card:hover:not(:disabled) { border-color: var(--gold); background: #fffdf7; }
+.t-card:disabled { opacity: 0.48; cursor: not-allowed; }
+.t-card.active-card { border-color: var(--terracotta); background: #fff5f2; }
+.t-card-title { font-size: 13px; font-weight: 800; color: var(--aegean-deep); display: flex; justify-content: space-between; }
+.t-card-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* Action Wizard Box */
+.wizard-box {
+  background: #fff7e6; border: 2px solid var(--gold); border-radius: 12px;
+  padding: 12px; margin-top: 10px; font-size: 13px;
+}
+.wizard-box h4 { font-size: 14px; color: var(--bronze); margin-bottom: 6px; }
+
+/* War Phase Battle Box */
+.battle-panel {
+  background: linear-gradient(160deg, #fffaf0, #f3e7cf);
+  border: 2px solid var(--terracotta); border-radius: 12px; padding: 12px;
+}
+.battle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,0.75);
+  margin-top: 6px; font-size: 13px;
+}
+.battle-row.winner { border: 1.5px solid var(--gold); background: #fff6d9; font-weight: 700; }
+
+/* Log */
+.log-box {
+  max-height: 185px; overflow-y: auto; font-size: 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.log-item {
+  padding: 5px 8px; border-radius: 7px; background: rgba(255,255,255,0.06);
+  border-left: 3px solid var(--gold); color: #dce7f0;
+}
+
+/* Tables & Modals */
+.score-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+.score-table th, .score-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.score-table th { background: var(--marble-warm); color: var(--aegean-deep); font-weight: 800; }
+.score-table td.num, .score-table th.num { text-align: right; }
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(6, 16, 28, 0.78); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 14px;
+}
+.modal-card {
+  width: min(740px, 100%); max-height: 88vh; overflow-y: auto;
+  background: var(--marble); border: 2px solid var(--gold); border-radius: 16px;
+  padding: 20px; color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.error-banner {
+  background: #fdecea; border: 1.5px solid #d93025; color: #8c1d18;
+  padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 10px;
+}
+.info-banner {
+  background: #e6f4f9; border: 1.5px solid #2b7a96; color: #0e3d4f;
+  padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 10px;
+}
+.status-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px;
+  background: #22c55e;
+}
+.status-dot.off { background: #ef4444; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 8px 10px; }
+  .screen { padding: 10px; }
+  .marble-card, .dark-card { padding: 14px; }
+  .die-box { width: 56px; height: 56px; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="meander-bar"></div>
+<header class="topbar">
+  <div class="brand-lockup">
+    <div class="brand-crest" aria-hidden="true">Ω</div>
+    <div>
+      <div class="brand-title">สงครามโอเดซี</div>
+      <div class="brand-sub">ODYSSEY: WAR OF THE GODS</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="hudRoomPill" class="room-pill hidden">ห้อง: -----</span>
+    <button id="btnBgm" class="btn btn-ghost btn-sm" type="button">🎵 BGM: ปิด</button>
+    <button id="btnRules" class="btn btn-ghost btn-sm" type="button">📜 คู่มือการเล่น</button>
+    <button id="btnHome" class="btn btn-ghost btn-sm hidden" type="button">🏛️ หน้าหลัก</button>
+  </div>
+</header>
+
+<!-- SCREEN 1: MAIN MENU -->
+<main id="screenMenu" class="screen">
+  <section class="hero-wrap">
+    <div class="hero-badge">⚔️ บอร์ดเกมวางแผนกลยุทธ์ตำนานเทพกรีก • 2–4 ผู้เล่น</div>
+    <h1 class="hero-title-th">สงครามโอเดซี</h1>
+    <div class="hero-title-en">ODYSSEY: WAR OF THE GODS</div>
+    <p class="hero-lore">
+      ยุคแห่งวีรบุรุษได้เริ่มต้นขึ้นแล้ว อาณาจักรคู่แข่งต่างยกทัพเข้าชิงความเป็นใหญ่เหนือ 11 ดินแดนศักดิ์สิทธิ์
+      จงทอยลูกเต๋าเคลื่อนพล ใช้การ์ดกลยุทธ์ คุมป้อมปราการหินอ่อน และจุดชนวนกำลังเสริมลูกโซ่ภายใต้สายตาของเหล่าทวยเทพแห่งโอลิมปัส
+    </p>
+    <div class="pantheon-row">
+      <span class="god-chip">⚡ ซูส • จ้าวแห่งสายฟ้า</span>
+      <span class="god-chip">🦉 อาธีนา • เทพีแห่งปัญญา</span>
+      <span class="god-chip">🔱 โพไซดอน • จ้าวแห่งสมุทร</span>
+      <span class="god-chip">🛡️ แอรีส • เทพแห่งสงคราม</span>
+      <span class="god-chip">☀️ อพอลโล • เทพแห่งสุริยัน</span>
+      <span class="god-chip">🔥 ฮาเดส • จ้าวแห่งยมโลก</span>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card" id="goSoloBtn" type="button">
+        <h3>⚔️ เล่นเดี่ยว / ประลองบอท AI</h3>
+        <p>จัดทัพปะทะอาณาจักร AI 2–4 ผู้เล่น เลือกระดับความยาก ง่าย / ปกติ / ยาก พร้อมโหมดแม่ทัพขั้นสูง</p>
+      </button>
+      <button class="mode-card" id="goOnlineBtn" type="button">
+        <h3>🌐 ออนไลน์ P2P ตัวจริง</h3>
+        <p>สร้างห้องรหัส 5 ตัวอักษร แชร์ลิงก์ให้เพื่อนเข้าร่วมได้ทันที รองรับ 2–4 ผู้เล่นและเชื่อมต่อใหม่ได้</p>
+      </button>
+    </div>
+    <button class="btn btn-gold" id="menuTutorialBtn" type="button">📖 อ่านกติกาและวิธีเล่นฉบับสมบูรณ์</button>
+  </section>
+</main>
+
+<!-- SCREEN 2: SOLO SETUP -->
+<section id="screenSoloSetup" class="screen hidden">
+  <div class="marble-card" style="max-width: 900px; margin: 12px auto;">
+    <div class="section-h">
+      <span>⚔️ ตั้งค่าการรบ — โหมดเล่นเดี่ยว / บอท AI</span>
+      <button class="btn btn-marble btn-sm" id="backFromSolo" type="button">← กลับหน้าหลัก</button>
+    </div>
+    <div id="soloError" class="error-banner hidden"></div>
+    <div class="setup-grid">
+      <div>
+        <div class="field">
+          <label>ชื่อจอมทัพของคุณ</label>
+          <input id="soloName" class="input" type="text" maxlength="18" value="อาณาจักรเฮลลาส">
+        </div>
+        <div class="field">
+          <label>จำนวนผู้เล่น (2–4 อาณาจักร)</label>
+          <div class="seg-group" id="soloCountGroup">
+            <button type="button" class="seg-btn" data-val="2">2 ผู้เล่น</button>
+            <button type="button" class="seg-btn active" data-val="3">3 ผู้เล่น</button>
+            <button type="button" class="seg-btn" data-val="4">4 ผู้เล่น</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>ระดับความฉลาดของบอท AI</label>
+          <div class="seg-group" id="soloDiffGroup">
+            <button type="button" class="seg-btn" data-val="easy">ง่าย</button>
+            <button type="button" class="seg-btn active" data-val="normal">ปกติ</button>
+            <button type="button" class="seg-btn" data-val="hard">ยาก</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label>สีธงอาณาจักรของคุณ</label>
+          <div class="seg-group" id="soloColorGroup"></div>
+        </div>
+        <div class="field">
+          <label>โหมดเสริมขั้นสูง (แม่ทัพในตำนาน)</label>
+          <div class="seg-group" id="soloAdvGroup">
+            <button type="button" class="seg-btn active" data-val="0">โหมดมาตรฐาน (ทหาร 18 นาย)</button>
+            <button type="button" class="seg-btn" data-val="1">โหมดขั้นสูง (ทหาร 16 + แม่ทัพ 1)</button>
+          </div>
+        </div>
+        <div class="info-banner" id="soloSetupSummary" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div id="soloCommanderWrap" class="hidden" style="margin-top:12px;">
+      <div class="section-h"><span>👑 เลือกแม่ทัพประจำอาณาจักรของคุณ (ใช้ความสามารถได้ 1 ครั้งต่อเกม)</span></div>
+      <div class="commander-grid" id="soloCommanderGrid"></div>
+    </div>
+
+    <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-gold" id="startSoloGameBtn" type="button">🏛️ เริ่มสงครามโอเดซี</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3: ONLINE P2P LOBBY -->
+<section id="screenOnline" class="screen hidden">
+  <div class="marble-card" style="max-width: 920px; margin: 12px auto;">
+    <div class="section-h">
+      <span>🌐 สงครามออนไลน์ P2P (WebRTC)</span>
+      <button class="btn btn-marble btn-sm" id="backFromOnline" type="button">← กลับหน้าหลัก</button>
+    </div>
+    <div id="onlineError" class="error-banner hidden"></div>
+    <div id="onlineInfo" class="info-banner">
+      เชื่อมต่อแบบ P2P โดยตรงผ่านรหัสห้อง 5 ตัวอักษร รองรับ 2–4 ผู้เล่น หากหลุดการเชื่อมต่อสามารถใช้ชื่อเดิมและรหัสห้องเดิมเพื่อกลับเข้าสู่สนามรบได้ทันที
+    </div>
+
+    <div id="onlineEntry" class="setup-grid">
+      <div class="marble-card" style="padding:14px;">
+        <h3 style="margin-bottom:10px; color:var(--aegean-deep);">🏛️ สร้างห้องใหม่ (ผู้สร้างห้อง / Host)</h3>
+        <div class="field">
+          <label>ชื่อจอมทัพของคุณ</label>
+          <input id="hostNameInput" class="input" type="text" maxlength="18" value="จอมทัพอีเจียน">
+        </div>
+        <div class="field">
+          <label>โหมดการเล่น</label>
+          <div class="seg-group" id="onlineAdvGroup">
+            <button type="button" class="seg-btn active" data-val="0">มาตรฐาน</button>
+            <button type="button" class="seg-btn" data-val="1">ขั้นสูง (แม่ทัพ)</button>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="createRoomBtn" type="button" style="width:100%;">สร้างห้องรหัส 5 หลัก</button>
+      </div>
+
+      <div class="marble-card" style="padding:14px;">
+        <h3 style="margin-bottom:10px; color:var(--aegean-deep);">⚓ เข้าร่วมห้อง (Guest / เชื่อมต่อใหม่)</h3>
+        <div class="field">
+          <label>ชื่อจอมทัพของคุณ (ใช้ชื่อเดิมหากเชื่อมต่อใหม่)</label>
+          <input id="guestNameInput" class="input" type="text" maxlength="18" value="ผู้พิชิตแห่งสมุทร">
+        </div>
+        <div class="field">
+          <label>รหัสห้อง 5 ตัวอักษร</label>
+          <input id="joinCodeInput" class="input" type="text" maxlength="5" placeholder="เช่น A7K9P" style="text-transform:uppercase; letter-spacing:3px; font-weight:800;">
+        </div>
+        <button class="btn btn-aegean" id="joinRoomBtn" type="button" style="width:100%;">เข้าร่วมห้อง</button>
+      </div>
+    </div>
+
+    <div id="onlineLobbyRoom" class="hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1.5px solid var(--gold); border-radius:12px; padding:12px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">รหัสห้องสงคราม</div>
+          <div id="lobbyRoomCode" style="font-size:28px; font-weight:900; letter-spacing:5px; color:var(--aegean-deep);">-----</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-marble btn-sm" id="copyCodeBtn" type="button">📋 คัดลอกรหัส</button>
+          <button class="btn btn-aegean btn-sm" id="copyLinkBtn" type="button">🔗 คัดลอกลิงก์เชิญ</button>
+          <button class="btn btn-crimson btn-sm" id="leaveLobbyBtn" type="button">ออกจากห้อง</button>
+        </div>
+      </div>
+
+      <div class="section-h">
+        <span>รายชื่ออาณาจักรในห้อง (<span id="lobbyCount">1</span>/4)</span>
+        <span id="lobbyModeTag" style="font-size:12px; color:var(--bronze);">โหมดมาตรฐาน</span>
+      </div>
+      <div id="lobbyPlayersList" style="display:grid; gap:8px; margin-bottom:14px;"></div>
+
+      <div id="lobbyCommanderWrap" class="hidden" style="margin-bottom:14px;">
+        <div class="section-h"><span>👑 เลือกแม่ทัพของคุณ (โหมดขั้นสูง)</span></div>
+        <div class="commander-grid" id="lobbyCommanderGrid"></div>
+      </div>
+
+      <div id="hostControls" class="hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-marble btn-sm" id="addBotLobbyBtn" type="button">+ เพิ่มบอท AI เข้าห้อง</button>
+        <button class="btn btn-gold" id="startOnlineGameBtn" type="button">⚔️ เริ่มสงครามออนไลน์</button>
+      </div>
+      <div id="guestWaitNote" class="info-banner hidden" style="margin-top:10px;">
+        รอผู้สร้างห้องกดเริ่มสงคราม...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 4: MAIN BATTLEFIELD -->
+<section id="screenGame" class="hidden">
+  <div class="game-layout">
+    <div>
+      <div id="playersStrip" class="players-strip"></div>
+      <div class="map-shell">
+        <div class="map-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="phaseBadge" class="phase-pill">เฟส 1: ระดมพล</span>
+            <span id="swordPoolText" style="font-size:12px; color:#f3e6c8;"></span>
+          </div>
+          <div class="map-legend">
+            <span>━━ ทางบก</span>
+            <span style="color:#7dd3fc;">┈ ┈ ทางทะเล</span>
+            <span style="color:#ffd86b;">🏛️ นครศักดิ์สิทธิ์</span>
+            <span id="reinfPoolText" style="color:#a7f3d0;">🛡️ กำลังเสริมคงเหลือ: 30</span>
+          </div>
+        </div>
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 900 540" role="img" aria-label="แผนที่ 11 ดินแดนแห่งสงครามโอเดซี"></svg>
+      </div>
+    </div>
+
+    <aside class="sidebar-stack">
+      <div id="gameError" class="error-banner hidden"></div>
+
+      <div id="actionPanel" class="marble-card">
+        <div class="section-h">
+          <span id="turnTitle">ตาของคุณ</span>
+          <span id="turnSub" style="font-size:12px; color:var(--muted);">เลือก 1 การกระทำ</span>
+        </div>
+
+        <div id="deployUi">
+          <div id="diceSection">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:14px; color:var(--aegean-deep);">🎲 ทอยลูกเต๋าเคลื่อนพล (Action A)</strong>
+              <span id="rerollTag" style="font-size:11px; color:var(--muted);">ทอยใหม่ได้ 1 ครั้ง</span>
+            </div>
+            <div class="dice-stage" id="diceStage">
+              <div class="die-box" data-idx="0">?</div>
+              <div class="die-box" data-idx="1">?</div>
+              <div class="die-box" data-idx="2">?</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-gold" id="btnRollDice" type="button" style="flex:1;">🎲 ทอยลูกเต๋า 3 ลูก</button>
+              <button class="btn btn-marble" id="btnRerollDice" type="button" disabled>🔄 ทอยใหม่ทั้ง 3 ลูก</button>
+            </div>
+
+            <div id="diceGroupingWrap" class="hidden" style="margin-top:10px;">
+              <div style="font-size:12px; font-weight:700; color:var(--bronze); margin-bottom:4px;">
+                เลือกจับคู่ลูกเต๋า 2 ลูกเพื่อกำหนดดินแดน (ลูกที่เหลือกำหนดจำนวนทหาร):
+              </div>
+              <div id="diceGroupsList" class="group-list"></div>
+              <label id="deployCmdToggleWrap" class="hidden" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--aegean-deep); margin:8px 0; cursor:pointer;">
+                <input type="checkbox" id="deployCmdCheckbox">
+                <span>👑 ส่งแม่ทัพลงดินแดนนี้ด้วย (นับเป็น 1 ในจำนวนกำลังที่ส่งลง และมีพลังรบ 2)</span>
+              </label>
+              <button class="btn btn-aegean" id="btnConfirmDeploy" type="button" style="width:100%;">✅ ยืนยันการส่งกำลังพล</button>
+            </div>
+          </div>
+
+          <div id="commanderActionWrap" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1.5px dashed var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:13px; color:var(--aegean-deep);">👑 ความสามารถแม่ทัพ</strong>
+              <span id="cmdStatusText" style="font-size:11px; color:var(--muted);">พร้อมใช้</span>
+            </div>
+            <button class="btn btn-marble" id="btnUseCommander" type="button" style="width:100%; justify-content:space-between;"></button>
+          </div>
+
+          <div id="wizardBox" class="wizard-box hidden">
+            <h4 id="wizardTitle">ขั้นตอนการใช้การ์ด</h4>
+            <p id="wizardPrompt" style="margin-bottom:8px;"></p>
+            <div id="wizardExtras" style="margin-bottom:8px;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-aegean btn-sm hidden" id="wizardConfirmBtn" type="button">ยืนยันการใช้</button>
+              <button class="btn btn-marble btn-sm" id="wizardCancelBtn" type="button">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="warUi" class="hidden">
+          <div class="battle-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="warTerrTitle" style="font-size:15px; color:var(--terracotta);">⚔️ เตรียมตัดสินสมรภูมิ</strong>
+              <span id="warProgressText" style="font-size:12px; font-weight:700; color:var(--bronze);">ป้อม 2 / 12</span>
+            </div>
+            <p id="warSummaryText" style="font-size:13px; margin-top:6px; color:var(--ink);"></p>
+            <div id="warBreakdown"></div>
+            <div id="warChainNote" style="font-size:12px; color:var(--olive); font-weight:700; margin-top:8px;"></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btn-crimson" id="btnNextBattle" type="button" style="flex:1;">⚔️ ตัดสินสมรภูมิถัดไป</button>
+            <button class="btn btn-marble" id="btnAutoWar" type="button">⏩ ดำเนินอัตโนมัติ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tacticalPanel" class="marble-card">
+        <div class="section-h">
+          <span>🃏 การ์ดกลยุทธ์กลางสนาม (Action B)</span>
+          <span id="tacticalStatusTag" style="font-size:11px; color:var(--muted);">ใช้ได้ 1 ใบ/เกม</span>
+        </div>
+        <div id="tacticalCardsList" class="cards-grid"></div>
+      </div>
+
+      <div class="dark-card">
+        <div class="section-h"><span>📜 บันทึกพงศาวดารสงคราม</span></div>
+        <div id="battleLog" class="log-box"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SCREEN 5: FINAL SCORING & VICTORY -->
+<section id="screenVictory" class="screen hidden">
+  <div class="marble-card" style="max-width: 820px; margin: 18px auto; text-align: center;">
+    <div style="font-size:44px;">🏆</div>
+    <h2 id="victoryHeadline" style="font-size:28px; color:var(--aegean-deep); margin-top:4px;">ผู้พิชิตแห่งโอลิมปัส</h2>
+    <p id="victorySub" style="color:var(--muted); margin-bottom:14px;"></p>
+    <div style="overflow-x:auto;">
+      <table class="score-table" id="finalScoreTable">
+        <thead>
+          <tr>
+            <th>อันดับ</th>
+            <th>อาณาจักร</th>
+            <th class="num">ป้อมใหญ่</th>
+            <th class="num">ป้อมเล็ก</th>
+            <th class="num">ดาบตัดสินเสมอ</th>
+            <th class="num">คะแนนรวม</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div style="margin-top:20px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-gold" id="btnPlayAgain" type="button">⚔️ เล่นใหม่อีกครั้ง</button>
+      <button class="btn btn-marble" id="btnVictoryMenu" type="button">🏛️ กลับหน้าหลัก</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL: TUTORIAL / RULES -->
+<div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="section-h">
+      <span>📜 คู่มือสงครามโอเดซี (ODYSSEY: WAR OF THE GODS)</span>
+      <button class="btn btn-marble btn-sm" id="closeRulesBtn" type="button">ปิด ✕</button>
+    </div>
+    <div style="display:grid; gap:12px; font-size:13.5px;">
+      <div>
+        <h4 style="color:var(--aegean-deep);">1. เป้าหมายของเกม</h4>
+        <p>แข่งขันชิงป้อมปราการทั้ง 11 แห่ง (ค่า 2–12) ผู้ที่มีผลรวมคะแนนป้อมใหญ่และป้อมเล็กสูงที่สุดเป็นผู้ชนะ หากคะแนนเท่ากัน ผู้ที่มีเหรียญดาบค่าสูงกว่าชนะ</p>
+      </div>
+      <div>
+        <h4 style="color:var(--aegean-deep);">2. การเตรียมสนามตามจำนวนผู้เล่น</h4>
+        <ul style="padding-left:18px;">
+          <li><b>2 ผู้เล่น:</b> ไม่ใช้ป้อมเล็ก • ใช้ดาบค่า 1, 2 • เปิดการ์ดกลยุทธ์ 3 ใบ • กำลังเสริมลูกโซ่ +1 หน่วย</li>
+          <li><b>3 ผู้เล่น:</b> ใช้ป้อมเล็ก (ครึ่งหนึ่งของป้อมใหญ่ ปัดลง) • ใช้ดาบค่า 1, 2, 3 • เปิดการ์ดกลยุทธ์ 4 ใบ • กำลังเสริมลูกโซ่ +2 หน่วย</li>
+          <li><b>4 ผู้เล่น:</b> ใช้ป้อมเล็ก • ใช้ดาบค่า 1, 2, 3, 4 • เปิดการ์ดกลยุทธ์ 5 ใบ • กำลังเสริมลูกโซ่ +2 หน่วย</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--aegean-deep);">3. เฟสที่ 1 — เฟสระดมพล (Deployment Phase)</h4>
+        <p>ผลัดกันเล่นตามเข็มนาฬิกา เลือกทำได้ <b>1 อย่าง</b> ต่อเทิร์น:</p>
+        <ul style="padding-left:18px;">
+          <li><b>ทางเลือก A — ทอยลูกเต๋า 3 ลูก:</b> ทอยใหม่ทั้ง 3 ลูกได้ 1 ครั้ง จากนั้นจับคู่ลูกเต๋า 2 ลูก ผลรวมคือค่าป้อมของดินแดนที่จะส่งทหารลง ส่วนลูกที่ 3 กำหนดจำนวนทหาร: <b>1–2 = 1 นาย, 3–4 = 2 นาย, 5–6 = 3 นาย</b> (เมื่อทอยแล้วจะยกเลิกไปใช้การ์ดไม่ได้)</li>
+          <li><b>ทางเลือก B — ใช้การ์ดกลยุทธ์:</b> เลือกก่อนทอยลูกเต๋า ใช้ได้คนละ 1 ใบตลอดทั้งเกม และต้องทำตามเงื่อนไขได้ครบถ้วน เมื่อมีผู้เล่นคนใดคนหนึ่งใช้ทหารในคลังหมด การ์ดกลยุทธ์ทั้งหมดจะถูกปิดใช้งานทันที</li>
+          <li><b>การรับเหรียญดาบ:</b> เมื่อผู้เล่นส่งทหารคนสุดท้ายลงสนาม จะได้รับเหรียญดาบค่าสูงสุดที่เหลืออยู่ และข้ามเทิร์นที่เหลือจนกว่าทุกคนจะส่งทหารครบ</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--aegean-deep);">4. เฟสที่ 2 — เฟสสงครามและกำลังเสริมลูกโซ่ (War Phase)</h4>
+        <p>ตัดสินสมรภูมิตามลำดับค่าป้อมใหญ่จากน้อยไปมาก <b>2 → 3 → ... → 12</b> ทีละดินแดนอย่างสมบูรณ์:</p>
+        <ul style="padding-left:18px;">
+          <li><b>พลังรบ</b> = จำนวนทหาร + หน่วยกำลังเสริม (+2 หากมีแม่ทัพในโหมดขั้นสูง) หากเสมอ ผู้ที่มีเหรียญดาบค่าสูงกว่าชนะ</li>
+          <li>ผู้ชนะได้รับป้อมใหญ่ รองชนะเลิศ (ในเกม 3–4 คน) ได้รับป้อมเล็ก</li>
+          <li><b>กำลังเสริมลูกโซ่:</b> ผู้ชนะจะได้รับหน่วยกำลังเสริมเพิ่มทันทีในทุกดินแดนข้างเคียงที่ <b>ยังไม่ถูกตัดสิน</b>, <b>ยังมีป้อมใหญ่อยู่</b>, และ <b>ผู้ชนะมีทหารอยู่แล้วอย่างน้อย 1 นาย</b> (กำลังเสริมนับเป็นพลังรบ แต่เคลื่อนย้ายด้วยการ์ดไม่ได้)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--aegean-deep);">5. โหมดขั้นสูง — แม่ทัพในตำนาน</h4>
+        <p>ผู้เล่นทุกคนคืนทหาร 2 นาย (เหลือ 16 นาย + แม่ทัพ 1 ตัว) เลือกการ์ดแม่ทัพ 1 ใบ แม่ทัพมีพลังรบเท่ากับ 2 หน่วย ไม่ถูกย้ายด้วยการ์ดทหารทั่วไป และใช้ความสามารถพิเศษได้ 1 ครั้งต่อเกมเมื่อแม่ทัพอยู่ในสนามรบแล้ว</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ODYSSEY: WAR OF THE GODS — สงครามโอเดซี
+   Self-contained Rules Engine, Map Renderer, AI Bots, WebAudio & PeerJS P2P
+   ============================================================================ */
+
+/* ---------- 1. STATIC GAME DATA & FIXED ADJACENCY GRAPH ---------- */
+const PLAYER_COLORS = [
+  { id: 'crimson', name: 'แดงชาดแห่งแอรีส', hex: '#c83e37', light: '#fde8e7', ink: '#ffffff' },
+  { id: 'sapphire', name: 'น้ำเงินแห่งโพไซดอน', hex: '#1d6fa5', light: '#e3f2fd', ink: '#ffffff' },
+  { id: 'emerald', name: 'เขียวมะกอกแห่งอาธีนา', hex: '#2f7d4c', light: '#e6f4ea', ink: '#ffffff' },
+  { id: 'amber', name: 'ทองคำแห่งอพอลโล', hex: '#c98a1c', light: '#fef6e0', ink: '#1c1304' }
+];
+
+const BOT_KINGDOM_NAMES = [
+  'อาณาจักรเดลฟอส', 'นครรัฐธีบิส', 'สันนิบาตอีเจียน', 'ป้อมปราการอาร์กอส'
+];
+
+// Exactly 11 fictional Greek-inspired territories with fixed coordinates & sacred capital (id: 0)
+const TERRITORIES = [
+  { id: 0,  name: 'นครโอลิมเปีย',        x: 450, y: 265, capital: true,  terrain: 'marble' },
+  { id: 1,  name: 'หุบเขาอัสนี',         x: 265, y: 120, capital: false, terrain: 'mountain' },
+  { id: 2,  name: 'ยอดเขาโอลิมปัส',       x: 465, y: 92,  capital: false, terrain: 'mountain' },
+  { id: 3,  name: 'วิหารสุริยัน',         x: 675, y: 125, capital: false, terrain: 'temple' },
+  { id: 4,  name: 'ช่องเขาสัมฤทธิ์',      x: 155, y: 255, capital: false, terrain: 'pass' },
+  { id: 5,  name: 'ป่ามะกอกศักดิ์สิทธิ์',  x: 695, y: 268, capital: false, terrain: 'olive' },
+  { id: 6,  name: 'ท่าเรืออีเจียน',       x: 280, y: 375, capital: false, terrain: 'harbor' },
+  { id: 7,  name: 'อ่าวโพไซดอน',          x: 595, y: 392, capital: false, terrain: 'harbor' },
+  { id: 8,  name: 'เกาะไซเรน',            x: 135, y: 445, capital: false, terrain: 'island' },
+  { id: 9,  name: 'ผามหายุทธ์',           x: 435, y: 465, capital: false, terrain: 'island' },
+  { id: 10, name: 'เกาะรัตติกาล',         x: 775, y: 445, capital: false, terrain: 'island' }
+];
+
+// Fixed adjacency graph: every route explicitly typed as 'land' or 'sea'
+const ADJACENCY_EDGES = [
+  { a: 0, b: 1, type: 'land' },
+  { a: 0, b: 2, type: 'land' },
+  { a: 0, b: 5, type: 'land' },
+  { a: 0, b: 6, type: 'land' },
+  { a: 0, b: 7, type: 'sea'  },
+  { a: 1, b: 2, type: 'land' },
+  { a: 1, b: 4, type: 'land' },
+  { a: 2, b: 3, type: 'land' },
+  { a: 3, b: 5, type: 'land' },
+  { a: 4, b: 6, type: 'land' },
+  { a: 4, b: 8, type: 'sea'  },
+  { a: 5, b: 7, type: 'land' },
+  { a: 5, b: 10, type: 'sea' },
+  { a: 6, b: 8, type: 'sea'  },
+  { a: 6, b: 9, type: 'sea'  },
+  { a: 7, b: 9, type: 'sea'  },
+  { a: 7, b: 10, type: 'sea' },
+  { a: 8, b: 9, type: 'sea'  },
+  { a: 9, b: 10, type: 'sea' }
+];
+
+const ADJ_MAP = {};
+TERRITORIES.forEach(t => { ADJ_MAP[t.id] = []; });
+ADJACENCY_EDGES.forEach(e => {
+  ADJ_MAP[e.a].push({ to: e.b, type: e.type });
+  ADJ_MAP[e.b].push({ to: e.a, type: e.type });
+});
+
+function getNeighbors(tid, routeType = null) {
+  return ADJ_MAP[tid].filter(n => !routeType || n.type === routeType).map(n => n.to);
+}
+function isAdjacent(a, b, routeType = null) {
+  return ADJ_MAP[a].some(n => n.to === b && (!routeType || n.type === routeType));
+}
+
+// Exactly 12 Tactical Cards
+const TACTICAL_CARDS = [
+  { id: 1,  name: 'หน่วยสอดแนม',        desc: 'ย้ายทหารของคุณ 1 นาย ไปยังดินแดนข้างเคียง' },
+  { id: 2,  name: 'ข้ามช่องเขา',         desc: 'ย้ายทหารของคุณ 2 นาย จากดินแดนหนึ่งไปยังดินแดนข้างเคียงทางบก' },
+  { id: 3,  name: 'กองเรือทะเล',         desc: 'ย้ายทหารของคุณ 2 นาย จากดินแดนหนึ่งไปยังดินแดนข้างเคียงทางทะเล' },
+  { id: 4,  name: 'หน่วยรบพิเศษ',        desc: 'ย้ายทหารของคุณครึ่งหนึ่ง (ปัดลง) จากดินแดนที่มีอย่างน้อย 2 นาย ไปดินแดนข้างเคียง' },
+  { id: 5,  name: 'เงานักลอบสังหาร',      desc: 'ย้ายทหารของคุณ 1 นาย ไปยังดินแดนใดก็ได้ที่คุณมีทหารอยู่อย่างน้อย 1 นาย' },
+  { id: 6,  name: 'บุกนครศักดิ์สิทธิ์',    desc: 'ย้ายทหารของคุณกี่นายก็ได้ จากดินแดนที่ติดกับนครโอลิมเปีย เข้านครโอลิมเปีย' },
+  { id: 7,  name: 'กำลังเสริม',           desc: 'วางทหารจากคลังของคุณ 1 นาย ลงในดินแดนที่คุณมีทหารอยู่แล้ว' },
+  { id: 8,  name: 'กบฏ',                 desc: 'คืนทหารคู่แข่ง 1 นาย จากดินแดนใดก็ได้กลับคลังเจ้าของ แล้วแทนที่ด้วยทหารของคุณ 1 นาย' },
+  { id: 9,  name: 'เนรเทศ',              desc: 'ย้ายทหารคู่แข่ง 1 นาย จากดินแดนที่คุณมีทหารอยู่ ไปยังดินแดนข้างเคียง' },
+  { id: 10, name: 'จับเชลย',             desc: 'ย้ายทหารคู่แข่ง 1 นาย จากดินแดนใดก็ได้ ไปยังดินแดนข้างเคียงที่คุณมีทหารอยู่' },
+  { id: 11, name: 'ลวงกลศึก',            desc: 'ย้ายทหารของคุณ 1 นาย และทหารคู่แข่ง 2 นาย จากดินแดนเดียวกัน ไปยังดินแดนข้างเคียงเดียวกัน' },
+  { id: 12, name: 'ถอนทัพ',              desc: 'นำทหารของคุณ 2 นาย จากดินแดนใดก็ได้ (หรือรวมหลายดินแดน) กลับเข้าคลังของคุณ' }
+];
+
+// 6 Original Fictional Greek-inspired Commanders (Advanced Mode)
+const COMMANDERS = [
+  { id: 'thunder',  name: 'ผู้พิทักษ์แห่งสายฟ้า',  icon: '⚡', desc: 'ย้ายทหารของคุณสูงสุด 3 นาย จากดินแดนที่แม่ทัพอยู่ ไปยังดินแดนข้างเคียงทางบก' },
+  { id: 'queen',    name: 'ราชินีแห่งกลยุทธ์',     icon: '🦉', desc: 'ย้ายแม่ทัพไปยังดินแดนข้างเคียง และสามารถย้ายทหารของคุณตามไปด้วยได้ 1 นาย' },
+  { id: 'shadow',   name: 'จอมทัพเงา',            icon: '🌑', desc: 'ย้ายทหารของคู่แข่งคนเดียวกันสูงสุด 3 นาย จากดินแดนที่แม่ทัพอยู่ ไปยังดินแดนข้างเคียง' },
+  { id: 'warden',   name: 'ผู้บัญชาการแห่งนคร',    icon: '🏛️', desc: 'วางทหารจากคลังลงดินแดนข้างเคียงแม่ทัพได้สูงสุด 3 นาย (ไม่เกิน 2 นายต่อดินแดน)' },
+  { id: 'mariner',  name: 'นักเดินเรือแห่งสมุทร',  icon: '🔱', desc: 'ย้ายหน่วยรบของคุณ (ทหารหรือแม่ทัพ) สูงสุด 3 หน่วย จากดินแดนแม่ทัพ ไปดินแดนข้างเคียงทางทะเล' },
+  { id: 'olympus',  name: 'นักวางแผนแห่งโอลิมปัส', icon: '☀️', desc: 'แทนที่ทหารคู่แข่ง 1 นาย ในดินแดนข้างเคียงแม่ทัพได้สูงสุด 2 ดินแดน ด้วยทหารจากคลังของคุณ' }
+];
+
+/* ---------- 2. WEB AUDIO SYNTHESIZER ---------- */
+const Sound = (() => {
+  let ctx = null;
+  let bgmOn = false;
+  let bgmTimer = null;
+  let step = 0;
+
+  function unlock() {
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+    } catch (e) {}
+  }
+
+  function tone(freq, dur, type = 'triangle', vol = 0.08, delay = 0) {
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+
+  function drum(vol = 0.14, delay = 0) {
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.24);
+    } catch (e) {}
+  }
+
+  const MELODY = [293.66, 329.63, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66,
+                  261.63, 293.66, 329.63, 392.00, 349.23, 329.63, 293.66, 220.00];
+
+  function tickBgm() {
+    if (!bgmOn || !ctx) return;
+    const note = MELODY[step % MELODY.length];
+    tone(note, 0.42, 'triangle', 0.035);
+    if (step % 4 === 0) {
+      tone(note / 2, 1.4, 'sawtooth', 0.018);
+      drum(0.07);
+    }
+    if (step % 4 === 2) drum(0.04);
+    step++;
+  }
+
+  function toggleBgm() {
+    unlock();
+    bgmOn = !bgmOn;
+    if (bgmOn) {
+      if (bgmTimer) clearInterval(bgmTimer);
+      tickBgm();
+      bgmTimer = setInterval(tickBgm, 460);
+    } else if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+    return bgmOn;
+  }
+
+  return {
+    unlock,
+    toggleBgm,
+    sfxDice: () => { unlock(); [0, 0.06, 0.12, 0.19].forEach((d, i) => tone(240 + i * 75, 0.07, 'square', 0.04, d)); },
+    sfxDeploy: () => { unlock(); drum(0.11); tone(392, 0.14, 'triangle', 0.07, 0.04); },
+    sfxCard: () => { unlock(); tone(523.25, 0.12, 'triangle', 0.07); tone(659.25, 0.18, 'triangle', 0.07, 0.09); },
+    sfxClash: () => { unlock(); drum(0.16); tone(180, 0.14, 'sawtooth', 0.07, 0.03); tone(620, 0.12, 'square', 0.04, 0.08); },
+    sfxCapture: () => { unlock(); [440, 554.37, 659.25].forEach((f, i) => tone(f, 0.22, 'triangle', 0.08, i * 0.08)); },
+    sfxReinf: () => { unlock(); tone(349.23, 0.12, 'sine', 0.06); tone(523.25, 0.18, 'sine', 0.06, 0.08); },
+    sfxVictory: () => { unlock(); [293.66, 369.99, 440, 587.33, 739.99].forEach((f, i) => tone(f, 0.38, 'triangle', 0.09, i * 0.12)); }
+  };
+})();
+
+/* ---------- 3. CENTRALIZED GAME STATE & RULES ENGINE ---------- */
+let G = null;
+let UI = {
+  mode: 'menu',
+  localPlayerIdx: 0,
+  selectedGroupIdx: 0,
+  wizard: null,
+  warAutoTimer: null,
+  botTimer: null,
+  soloCfg: { count: 3, diff: 'normal', colorIdx: 0, advanced: false, commanderId: 'thunder' },
+  onlineCfg: { advanced: false }
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function singleDieToSoldiers(val) {
+  if (val <= 2) return 1;
+  if (val <= 4) return 2;
+  return 3;
+}
+
+function getDiceGroupings(dice) {
+  const pairs = [
+    { a: 0, b: 1, rem: 2 },
+    { a: 0, b: 2, rem: 1 },
+    { a: 1, b: 2, rem: 0 }
+  ];
+  return pairs.map((p, idx) => {
+    const sum = dice[p.a] + dice[p.b];
+    const soldiers = singleDieToSoldiers(dice[p.rem]);
+    const terr = G.territories.find(t => t.fortressValue === sum);
+    return { idx, pair: [p.a, p.b], rem: p.rem, sum, soldiers, terrId: terr ? terr.id : 0, terrName: terr ? terr.name : '' };
+  });
+}
+
+function createInitialGameState(playersInput, options = {}) {
+  const count = playersInput.length;
+  const advanced = !!options.advanced;
+  const largeValues = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  const swordPool = count === 2 ? [2, 1] : count === 3 ? [3, 2, 1] : [4, 3, 2, 1];
+  const cardCount = count === 2 ? 3 : count === 3 ? 4 : 5;
+  const displayCardIds = shuffle(TACTICAL_CARDS.map(c => c.id)).slice(0, cardCount);
+
+  const players = playersInput.map((p, idx) => ({
+    idx,
+    name: p.name,
+    color: PLAYER_COLORS[p.colorIdx ?? idx],
+    isBot: !!p.isBot,
+    botDiff: p.botDiff || 'normal',
+    stock: advanced ? 16 : 18,
+    commanderStock: advanced ? 1 : 0,
+    commanderId: advanced ? (p.commanderId || COMMANDERS[idx % COMMANDERS.length].id) : null,
+    commanderUsed: false,
+    commanderTerr: null,
+    cardUsed: false,
+    sword: 0,
+    largeFortresses: [],
+    smallFortresses: [],
+    connected: p.connected !== false
+  }));
+
+  const territories = TERRITORIES.map((t, i) => ({
+    id: t.id,
+    name: t.name,
+    x: t.x,
+    y: t.y,
+    capital: t.capital,
+    terrain: t.terrain,
+    fortressValue: largeValues[i],
+    smallValue: Math.floor(largeValues[i] / 2),
+    hasLargeFortress: true,
+    resolved: false,
+    winnerIdx: null,
+    runnerUpIdx: null,
+    soldiers: Array(count).fill(0),
+    reinforcements: Array(count).fill(0)
+  }));
+
+  return {
+    version: 1,
+    seq: 1,
+    isOnline: !!options.isOnline,
+    roomCode: options.roomCode || null,
+    playerCount: count,
+    advanced,
+    useSmallFortress: count >= 3,
+    reinfAmount: count === 2 ? 1 : 2,
+    reinfPool: 30,
+    swordPool,
+    tacticalDisplay: displayCardIds.map(id => ({ id, used: false })),
+    tacticalLocked: false,
+    phase: 'deployment',
+    currentPlayer: 0,
+    turnDice: null,
+    turnRerolled: false,
+    warOrderValue: 2,
+    lastBattle: null,
+    players,
+    territories,
+    log: ['🏛️ สงครามโอเดซีเริ่มต้นขึ้นแล้ว! เฟสที่ 1: ระดมพลสู่ 11 ดินแดน']
+  };
+}
+
+function addLog(msg) {
+  G.log.unshift(msg);
+  if (G.log.length > 60) G.log.pop();
+}
+
+function totalRemainingToDeploy(p) {
+  return p.stock + p.commanderStock;
+}
+
+function playerHasPresence(terr, pIdx) {
+  return terr.soldiers[pIdx] > 0 || G.players[pIdx].commanderTerr === terr.id;
+}
+
+function checkExhaustionAndAdvanceTurn(actingIdx) {
+  const p = G.players[actingIdx];
+  if (totalRemainingToDeploy(p) === 0 && p.sword === 0) {
+    const swordVal = G.swordPool.shift() || 1;
+    p.sword = swordVal;
+    G.tacticalLocked = true;
+    addLog(`🗡️ ${p.name} ส่งกำลังพลครบทั้งหมดแล้ว! รับเหรียญดาบค่า ${swordVal} (ปิดการใช้การ์ดกลยุทธ์ทั้งหมด)`);
+  }
+
+  if (G.players.every(pl => totalRemainingToDeploy(pl) === 0)) {
+    G.phase = 'war';
+    G.turnDice = null;
+    G.turnRerolled = false;
+    G.warOrderValue = 2;
+    G.lastBattle = null;
+    addLog('⚔️ ทุกอาณาจักรระดมพลครบแล้ว! เข้าสู่เฟสที่ 2: สงครามตัดสินป้อมปราการ (ค่า 2 → 12)');
+    return;
+  }
+
+  G.turnDice = null;
+  G.turnRerolled = false;
+  let next = (actingIdx + 1) % G.playerCount;
+  for (let i = 0; i < G.playerCount; i++) {
+    if (totalRemainingToDeploy(G.players[next]) > 0) {
+      G.currentPlayer = next;
+      return;
+    }
+    next = (next + 1) % G.playerCount;
+  }
+}
+
+/* ---------- 4. TACTICAL CARD LEGALITY & EXECUTION ---------- */
+function canUseTacticalCard(pIdx, cardId) {
+  if (!G || G.phase !== 'deployment' || G.tacticalLocked) return false;
+  const p = G.players[pIdx];
+  if (p.cardUsed || G.turnDice !== null) return false;
+  const slot = G.tacticalDisplay.find(c => c.id === cardId && !c.used);
+  if (!slot) return false;
+  const T = G.territories;
+
+  switch (cardId) {
+    case 1: return T.some(t => t.soldiers[pIdx] >= 1 && getNeighbors(t.id).length > 0);
+    case 2: return T.some(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id, 'land').length > 0);
+    case 3: return T.some(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id, 'sea').length > 0);
+    case 4: return T.some(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id).length > 0);
+    case 5: return T.filter(t => t.soldiers[pIdx] >= 1).length >= 2;
+    case 6: return getNeighbors(0).some(nid => T[nid].soldiers[pIdx] >= 1);
+    case 7: return p.stock >= 1 && T.some(t => t.soldiers[pIdx] >= 1);
+    case 8: return p.stock >= 1 && T.some(t => t.soldiers.some((cnt, idx) => idx !== pIdx && cnt >= 1));
+    case 9: return T.some(t => t.soldiers[pIdx] >= 1 && t.soldiers.some((cnt, idx) => idx !== pIdx && cnt >= 1) && getNeighbors(t.id).length > 0);
+    case 10: return T.some(t => t.soldiers.some((cnt, idx) => idx !== pIdx && cnt >= 1) && getNeighbors(t.id).some(nid => T[nid].soldiers[pIdx] >= 1));
+    case 11: return T.some(t => {
+      const oppTotal = t.soldiers.reduce((s, c, idx) => idx === pIdx ? s : s + c, 0);
+      return t.soldiers[pIdx] >= 1 && oppTotal >= 2 && getNeighbors(t.id).length > 0;
+    });
+    case 12: return T.reduce((s, t) => s + t.soldiers[pIdx], 0) >= 2;
+    default: return false;
+  }
+}
+
+function applyTacticalCardAction(pIdx, payload) {
+  const { cardId } = payload;
+  if (!canUseTacticalCard(pIdx, cardId)) return { ok: false, error: 'ไม่สามารถใช้การ์ดกลยุทธ์นี้ได้ในขณะนี้' };
+  const p = G.players[pIdx];
+  const T = G.territories;
+  const card = TACTICAL_CARDS.find(c => c.id === cardId);
+
+  if (cardId === 1) {
+    const { from, to } = payload;
+    if (T[from].soldiers[pIdx] < 1 || !isAdjacent(from, to)) return { ok: false, error: 'การเคลื่อนย้ายไม่ถูกต้อง' };
+    T[from].soldiers[pIdx] -= 1; T[to].soldiers[pIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ย้ายทหาร 1 นาย จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 2) {
+    const { from, to } = payload;
+    if (T[from].soldiers[pIdx] < 2 || !isAdjacent(from, to, 'land')) return { ok: false, error: 'ต้องย้ายทหาร 2 นายผ่านทางบกเท่านั้น' };
+    T[from].soldiers[pIdx] -= 2; T[to].soldiers[pIdx] += 2;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ย้ายทหาร 2 นายทางบก จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 3) {
+    const { from, to } = payload;
+    if (T[from].soldiers[pIdx] < 2 || !isAdjacent(from, to, 'sea')) return { ok: false, error: 'ต้องย้ายทหาร 2 นายผ่านทางทะเลเท่านั้น' };
+    T[from].soldiers[pIdx] -= 2; T[to].soldiers[pIdx] += 2;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ย้ายทหาร 2 นายทางทะเล จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 4) {
+    const { from, to } = payload;
+    if (T[from].soldiers[pIdx] < 2 || !isAdjacent(from, to)) return { ok: false, error: 'ต้องมีทหารอย่างน้อย 2 นายและย้ายไปดินแดนข้างเคียง' };
+    const amt = Math.floor(T[from].soldiers[pIdx] / 2);
+    T[from].soldiers[pIdx] -= amt; T[to].soldiers[pIdx] += amt;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ย้ายทหาร ${amt} นาย จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 5) {
+    const { from, to } = payload;
+    if (from === to || T[from].soldiers[pIdx] < 1 || T[to].soldiers[pIdx] < 1) return { ok: false, error: 'ปลายทางต้องเป็นดินแดนอื่นที่คุณมีทหารอยู่แล้ว' };
+    T[from].soldiers[pIdx] -= 1; T[to].soldiers[pIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ลอบย้ายทหาร 1 นาย จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 6) {
+    const moves = payload.moves || [];
+    let total = 0;
+    for (const m of moves) {
+      if (!isAdjacent(m.from, 0) || m.count < 0 || T[m.from].soldiers[pIdx] < m.count) return { ok: false, error: 'จำนวนทหารที่จะบุกนครศักดิ์สิทธิ์ไม่ถูกต้อง' };
+      total += m.count;
+    }
+    if (total < 1) return { ok: false, error: 'ต้องเคลื่อนทหารอย่างน้อย 1 นายเข้าสู่นครโอลิมเปีย' };
+    moves.forEach(m => { T[m.from].soldiers[pIdx] -= m.count; T[0].soldiers[pIdx] += m.count; });
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" กรีธาทัพ ${total} นายบุกสู่นครโอลิมเปีย`);
+  } else if (cardId === 7) {
+    const { to } = payload;
+    if (p.stock < 1 || T[to].soldiers[pIdx] < 1) return { ok: false, error: 'ต้องวางในดินแดนที่คุณมีทหารอยู่แล้ว' };
+    p.stock -= 1; T[to].soldiers[pIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ส่งทหารเพิ่ม 1 นาย ลงที่${T[to].name}`);
+  } else if (cardId === 8) {
+    const { target, oppIdx } = payload;
+    if (p.stock < 1 || oppIdx === pIdx || T[target].soldiers[oppIdx] < 1) return { ok: false, error: 'เป้าหมายกบฏไม่ถูกต้อง' };
+    T[target].soldiers[oppIdx] -= 1; G.players[oppIdx].stock += 1;
+    p.stock -= 1; T[target].soldiers[pIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" แทนที่ทหารของ ${G.players[oppIdx].name} ที่${T[target].name}`);
+  } else if (cardId === 9) {
+    const { from, to, oppIdx } = payload;
+    if (oppIdx === pIdx || T[from].soldiers[pIdx] < 1 || T[from].soldiers[oppIdx] < 1 || !isAdjacent(from, to)) return { ok: false, error: 'การเนรเทศไม่ถูกต้อง' };
+    T[from].soldiers[oppIdx] -= 1; T[to].soldiers[oppIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" เนรเทศทหารของ ${G.players[oppIdx].name} จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 10) {
+    const { from, to, oppIdx } = payload;
+    if (oppIdx === pIdx || T[from].soldiers[oppIdx] < 1 || T[to].soldiers[pIdx] < 1 || !isAdjacent(from, to)) return { ok: false, error: 'การจับเชลยไม่ถูกต้อง' };
+    T[from].soldiers[oppIdx] -= 1; T[to].soldiers[oppIdx] += 1;
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" จับเชลยทหารของ ${G.players[oppIdx].name} จาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 11) {
+    const { from, to, oppPicks } = payload;
+    if (!isAdjacent(from, to) || T[from].soldiers[pIdx] < 1 || !Array.isArray(oppPicks) || oppPicks.length !== 2) return { ok: false, error: 'ต้องเลือกทหารคู่แข่ง 2 นาย' };
+    const counts = {};
+    for (const oi of oppPicks) {
+      if (oi === pIdx) return { ok: false, error: 'ต้องเลือกทหารของคู่แข่งเท่านั้น' };
+      counts[oi] = (counts[oi] || 0) + 1;
+    }
+    for (const [oi, need] of Object.entries(counts)) {
+      if (T[from].soldiers[oi] < need) return { ok: false, error: 'จำนวนทหารคู่แข่งในดินแดนไม่เพียงพอ' };
+    }
+    T[from].soldiers[pIdx] -= 1; T[to].soldiers[pIdx] += 1;
+    oppPicks.forEach(oi => { T[from].soldiers[oi] -= 1; T[to].soldiers[oi] += 1; });
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ลวงทัพจาก${T[from].name} → ${T[to].name}`);
+  } else if (cardId === 12) {
+    const picks = payload.picks || [];
+    if (picks.length !== 2) return { ok: false, error: 'ต้องเลือกถอนทหาร 2 นาย' };
+    const counts = {};
+    picks.forEach(tid => { counts[tid] = (counts[tid] || 0) + 1; });
+    for (const [tid, need] of Object.entries(counts)) {
+      if (T[tid].soldiers[pIdx] < need) return { ok: false, error: 'จำนวนทหารในดินแดนที่เลือกไม่พอ' };
+    }
+    picks.forEach(tid => { T[tid].soldiers[pIdx] -= 1; p.stock += 1; });
+    addLog(`🃏 ${p.name} ใช้การ์ด "${card.name}" ถอนทหาร 2 นายกลับเข้าคลัง`);
+  }
+
+  p.cardUsed = true;
+  const slot = G.tacticalDisplay.find(c => c.id === cardId);
+  if (slot) slot.used = true;
+  checkExhaustionAndAdvanceTurn(pIdx);
+  return { ok: true };
+}
+
+/* ---------- 5. ADVANCED MODE: COMMANDER ABILITIES ---------- */
+function canUseCommanderAbility(pIdx) {
+  if (!G || !G.advanced || G.phase !== 'deployment' || G.turnDice !== null) return false;
+  const p = G.players[pIdx];
+  if (p.commanderUsed || p.commanderTerr === null) return false;
+  const cTid = p.commanderTerr;
+  const T = G.territories;
+
+  switch (p.commanderId) {
+    case 'thunder': return T[cTid].soldiers[pIdx] >= 1 && getNeighbors(cTid, 'land').length > 0;
+    case 'queen':   return getNeighbors(cTid).length > 0;
+    case 'shadow':  return T[cTid].soldiers.some((c, i) => i !== pIdx && c >= 1) && getNeighbors(cTid).length > 0;
+    case 'warden':  return p.stock >= 1 && getNeighbors(cTid).length > 0;
+    case 'mariner': return getNeighbors(cTid, 'sea').length > 0;
+    case 'olympus': return p.stock >= 1 && getNeighbors(cTid).some(nid => T[nid].soldiers.some((c, i) => i !== pIdx && c >= 1));
+    default: return false;
+  }
+}
+
+function applyCommanderAbility(pIdx, payload) {
+  if (!canUseCommanderAbility(pIdx)) return { ok: false, error: 'ไม่สามารถใช้ความสามารถแม่ทัพได้ในขณะนี้' };
+  const p = G.players[pIdx];
+  const T = G.territories;
+  const cTid = p.commanderTerr;
+  const cmd = COMMANDERS.find(c => c.id === p.commanderId);
+
+  if (p.commanderId === 'thunder') {
+    const moves = payload.moves || [];
+    let sum = 0;
+    for (const m of moves) {
+      if (!isAdjacent(cTid, m.to, 'land') || m.count < 0) return { ok: false, error: 'ต้องย้ายผ่านทางบกเท่านั้น' };
+      sum += m.count;
+    }
+    if (sum < 1 || sum > 3 || sum > T[cTid].soldiers[pIdx]) return { ok: false, error: 'จำนวนทหารไม่ถูกต้อง (1–3 นาย)' };
+    moves.forEach(m => { T[cTid].soldiers[pIdx] -= m.count; T[m.to].soldiers[pIdx] += m.count; });
+    addLog(`⚡ ${p.name} ใช้พลัง "${cmd.name}" เคลื่อนทัพทางบก ${sum} นาย จาก${T[cTid].name}`);
+  } else if (p.commanderId === 'queen') {
+    const { to, bringSoldier } = payload;
+    if (!isAdjacent(cTid, to)) return { ok: false, error: 'ต้องย้ายแม่ทัพไปดินแดนข้างเคียง' };
+    if (bringSoldier && T[cTid].soldiers[pIdx] < 1) return { ok: false, error: 'ไม่มีทหารให้ย้ายตามไปด้วย' };
+    p.commanderTerr = to;
+    if (bringSoldier) { T[cTid].soldiers[pIdx] -= 1; T[to].soldiers[pIdx] += 1; }
+    addLog(`🦉 ${p.name} ใช้พลัง "${cmd.name}" ย้ายแม่ทัพ${bringSoldier ? 'และทหาร 1 นาย ' : ''}สู่${T[to].name}`);
+  } else if (p.commanderId === 'shadow') {
+    const { oppIdx, moves } = payload;
+    if (oppIdx === pIdx) return { ok: false, error: 'ต้องเลือกคู่แข่ง' };
+    let sum = 0;
+    for (const m of (moves || [])) {
+      if (!isAdjacent(cTid, m.to) || m.count < 0) return { ok: false, error: 'ปลายทางต้องเป็นดินแดนข้างเคียง' };
+      sum += m.count;
+    }
+    if (sum < 1 || sum > 3 || sum > T[cTid].soldiers[oppIdx]) return { ok: false, error: 'จำนวนทหารคู่แข่งไม่ถูกต้อง' };
+    moves.forEach(m => { T[cTid].soldiers[oppIdx] -= m.count; T[m.to].soldiers[oppIdx] += m.count; });
+    addLog(`🌑 ${p.name} ใช้พลัง "${cmd.name}" ขับไล่ทหารของ ${G.players[oppIdx].name} จำนวน ${sum} นาย ออกจาก${T[cTid].name}`);
+  } else if (p.commanderId === 'warden') {
+    const places = payload.places || [];
+    let sum = 0;
+    for (const pl of places) {
+      if (!isAdjacent(cTid, pl.to) || pl.count < 0 || pl.count > 2) return { ok: false, error: 'วางได้สูงสุด 2 นายต่อดินแดนข้างเคียง' };
+      sum += pl.count;
+    }
+    if (sum < 1 || sum > 3 || sum > p.stock) return { ok: false, error: 'จำนวนทหารจากคลังไม่ถูกต้อง (1–3 นาย)' };
+    places.forEach(pl => { p.stock -= pl.count; T[pl.to].soldiers[pIdx] += pl.count; });
+    addLog(`🏛️ ${p.name} ใช้พลัง "${cmd.name}" เสริมกำลังจากคลัง ${sum} นาย รอบดินแดนแม่ทัพ`);
+  } else if (p.commanderId === 'mariner') {
+    const { moves, moveCmdTo } = payload;
+    let units = 0;
+    if (moveCmdTo !== null && moveCmdTo !== undefined) {
+      if (!isAdjacent(cTid, moveCmdTo, 'sea')) return { ok: false, error: 'แม่ทัพต้องเดินเรือผ่านทางทะเล' };
+      units += 1;
+    }
+    let soldierSum = 0;
+    for (const m of (moves || [])) {
+      if (!isAdjacent(cTid, m.to, 'sea') || m.count < 0) return { ok: false, error: 'ต้องย้ายผ่านเส้นทางทะเลเท่านั้น' };
+      soldierSum += m.count;
+    }
+    units += soldierSum;
+    if (units < 1 || units > 3 || soldierSum > T[cTid].soldiers[pIdx]) return { ok: false, error: 'จำนวนหน่วยรบไม่ถูกต้อง (1–3 หน่วย)' };
+    (moves || []).forEach(m => { T[cTid].soldiers[pIdx] -= m.count; T[m.to].soldiers[pIdx] += m.count; });
+    if (moveCmdTo !== null && moveCmdTo !== undefined) p.commanderTerr = moveCmdTo;
+    addLog(`🔱 ${p.name} ใช้พลัง "${cmd.name}" เดินเรือเคลื่อนพล ${units} หน่วย จาก${T[cTid].name}`);
+  } else if (p.commanderId === 'olympus') {
+    const targets = payload.targets || [];
+    if (targets.length < 1 || targets.length > 2 || targets.length > p.stock) return { ok: false, error: 'เลือกได้สูงสุด 2 ดินแดนข้างเคียง' };
+    const seen = new Set();
+    for (const tg of targets) {
+      if (seen.has(tg.terrId) || !isAdjacent(cTid, tg.terrId) || tg.oppIdx === pIdx || T[tg.terrId].soldiers[tg.oppIdx] < 1) {
+        return { ok: false, error: 'เป้าหมายไม่ถูกต้อง' };
+      }
+      seen.add(tg.terrId);
+    }
+    targets.forEach(tg => {
+      T[tg.terrId].soldiers[tg.oppIdx] -= 1;
+      G.players[tg.oppIdx].stock += 1;
+      p.stock -= 1;
+      T[tg.terrId].soldiers[pIdx] += 1;
+    });
+    addLog(`☀️ ${p.name} ใช้พลัง "${cmd.name}" แทนที่ทหารคู่แข่ง ${targets.length} ดินแดน`);
+  }
+
+  p.commanderUsed = true;
+  checkExhaustionAndAdvanceTurn(pIdx);
+  return { ok: true };
+}
+
+/* ---------- 6. DICE, DEPLOY & WAR RESOLUTION ---------- */
+function roll3Dice() {
+  return [1, 2, 3].map(() => Math.floor(Math.random() * 6) + 1);
+}
+
+function handleAction(action, fromPeer = false) {
+  if (!G) return;
+  if (G.isOnline && !P2P.isHost && !fromPeer) {
+    P2P.sendToHost({ type: 'action', action, seq: G.seq });
+    return;
+  }
+  if (G.isOnline && P2P.isHost && fromPeer && action.expectedSeq && action.expectedSeq !== G.seq) {
+    return;
+  }
+
+  const pIdx = action.playerIdx;
+  if (G.phase === 'deployment' && pIdx !== G.currentPlayer) return;
+
+  if (action.type === 'ROLL_DICE') {
+    if (G.phase !== 'deployment' || G.turnDice !== null) return;
+    G.turnDice = roll3Dice();
+    G.turnRerolled = false;
+    UI.selectedGroupIdx = 0;
+    Sound.sfxDice();
+    addLog(`🎲 ${G.players[pIdx].name} ทอยลูกเต๋าได้ [${G.turnDice.join(', ')}]`);
+  } else if (action.type === 'REROLL_DICE') {
+    if (G.phase !== 'deployment' || G.turnDice === null || G.turnRerolled) return;
+    G.turnDice = roll3Dice();
+    G.turnRerolled = true;
+    UI.selectedGroupIdx = 0;
+    Sound.sfxDice();
+    addLog(`🔄 ${G.players[pIdx].name} ทอยลูกเต๋าใหม่ทั้ง 3 ลูกได้ [${G.turnDice.join(', ')}]`);
+  } else if (action.type === 'CONFIRM_DEPLOY') {
+    if (G.phase !== 'deployment' || G.turnDice === null) return;
+    const groups = getDiceGroupings(G.turnDice);
+    const g = groups[action.groupIdx];
+    if (!g) return;
+    const p = G.players[pIdx];
+    const terr = G.territories[g.terrId];
+    let toDeploy = Math.min(g.soldiers, totalRemainingToDeploy(p));
+    let deployedCmd = false;
+    let soldiersPlaced = 0;
+
+    if (G.advanced && p.commanderStock > 0 && (action.deployCommander || p.stock < toDeploy)) {
+      p.commanderStock = 0;
+      p.commanderTerr = terr.id;
+      deployedCmd = true;
+      toDeploy -= 1;
+    }
+    soldiersPlaced = Math.min(toDeploy, p.stock);
+    p.stock -= soldiersPlaced;
+    terr.soldiers[pIdx] += soldiersPlaced;
+
+    Sound.sfxDeploy();
+    addLog(`🛡️ ${p.name} ส่งกำลังลง${terr.name} (ป้อม ${terr.fortressValue}): ทหาร ${soldiersPlaced} นาย${deployedCmd ? ' + แม่ทัพ 1' : ''}`);
+    checkExhaustionAndAdvanceTurn(pIdx);
+  } else if (action.type === 'TACTICAL_CARD') {
+    const res = applyTacticalCardAction(pIdx, action.payload);
+    if (!res.ok) { showGameError(res.error); return; }
+    Sound.sfxCard();
+    UI.wizard = null;
+  } else if (action.type === 'COMMANDER_ABILITY') {
+    const res = applyCommanderAbility(pIdx, action.payload);
+    if (!res.ok) { showGameError(res.error); return; }
+    Sound.sfxCard();
+    UI.wizard = null;
+  } else if (action.type === 'RESOLVE_NEXT_BATTLE') {
+    if (G.phase !== 'war') return;
+    resolveSingleWarTerritory();
+  }
+
+  G.seq += 1;
+  if (G.isOnline && P2P.isHost) P2P.broadcastState();
+  renderGame();
+  scheduleBotIfNeeded();
+}
+
+function getMilitaryPower(terr, pIdx) {
+  const cmdBonus = (G.advanced && G.players[pIdx].commanderTerr === terr.id) ? 2 : 0;
+  return terr.soldiers[pIdx] + terr.reinforcements[pIdx] + cmdBonus;
+}
+
+function resolveSingleWarTerritory() {
+  const val = G.warOrderValue;
+  const terr = G.territories.find(t => t.fortressValue === val);
+  if (!terr) return;
+
+  const contenders = [];
+  for (let i = 0; i < G.playerCount; i++) {
+    const present = terr.soldiers[i] > 0 || (G.advanced && G.players[i].commanderTerr === terr.id);
+    if (present) {
+      contenders.push({
+        pIdx: i,
+        soldiers: terr.soldiers[i],
+        reinf: terr.reinforcements[i],
+        cmdBonus: (G.advanced && G.players[i].commanderTerr === terr.id) ? 2 : 0,
+        power: getMilitaryPower(terr, i),
+        sword: G.players[i].sword
+      });
+    }
+  }
+
+  terr.resolved = true;
+  const chainTargets = [];
+
+  if (contenders.length === 0) {
+    terr.hasLargeFortress = false;
+    G.lastBattle = { terrId: terr.id, terrName: terr.name, value: val, empty: true, contenders: [], chainTargets: [] };
+    addLog(`🏛️ สมรภูมิ${terr.name} (ป้อม ${val}) ไม่มีทหารประจำการ — เก็บป้อมปราการออก ไม่มีผู้รับรางวัล`);
+  } else {
+    contenders.sort((a, b) => (b.power - a.power) || (b.sword - a.sword));
+    const win = contenders[0];
+    const run = contenders.length >= 2 ? contenders[1] : null;
+
+    terr.winnerIdx = win.pIdx;
+    terr.hasLargeFortress = false;
+    G.players[win.pIdx].largeFortresses.push(val);
+
+    let runnerText = '';
+    if (G.useSmallFortress && run) {
+      terr.runnerUpIdx = run.pIdx;
+      G.players[run.pIdx].smallFortresses.push(terr.smallValue);
+      runnerText = ` • รองชนะเลิศ ${G.players[run.pIdx].name} รับป้อมเล็ก ${terr.smallValue} แต้ม`;
+    }
+
+    // Sequential Reinforcement Chains
+    const adjIds = getNeighbors(terr.id);
+    for (const nid of adjIds) {
+      const nt = G.territories[nid];
+      const winnerHasTroop = nt.soldiers[win.pIdx] > 0 || (G.advanced && G.players[win.pIdx].commanderTerr === nt.id);
+      if (!nt.resolved && nt.hasLargeFortress && winnerHasTroop && G.reinfPool > 0) {
+        const give = Math.min(G.reinfAmount, G.reinfPool);
+        nt.reinforcements[win.pIdx] += give;
+        G.reinfPool -= give;
+        chainTargets.push({ terrName: nt.name, value: nt.fortressValue, amt: give });
+      }
+    }
+
+    Sound.sfxClash();
+    setTimeout(() => Sound.sfxCapture(), 180);
+    if (chainTargets.length > 0) setTimeout(() => Sound.sfxReinf(), 360);
+
+    const chainMsg = chainTargets.length > 0
+      ? ` ⚡ กำลังเสริมลูกโซ่สู่ ${chainTargets.map(c => `${c.terrName}(+${c.amt})`).join(', ')}`
+      : '';
+    addLog(`⚔️ ${terr.name} (ป้อม ${val}): ${G.players[win.pIdx].name} ชนะด้วยพลัง ${win.power}${runnerText}${chainMsg}`);
+
+    G.lastBattle = {
+      terrId: terr.id,
+      terrName: terr.name,
+      value: val,
+      empty: false,
+      winnerIdx: win.pIdx,
+      runnerUpIdx: (G.useSmallFortress && run) ? run.pIdx : null,
+      smallValue: terr.smallValue,
+      contenders,
+      chainTargets
+    };
+  }
+
+  if (G.warOrderValue < 12) {
+    G.warOrderValue += 1;
+  } else {
+    G.phase = 'finished';
+    stopWarAuto();
+    Sound.sfxVictory();
+    addLog('🏆 ตัดสินครบทั้ง 11 สมรภูมิแล้ว! สรุปผลคะแนนสุดท้าย');
+  }
+}
+
+function computeScores() {
+  const rows = G.players.map(p => {
+    const largeSum = p.largeFortresses.reduce((a, b) => a + b, 0);
+    const smallSum = p.smallFortresses.reduce((a, b) => a + b, 0);
+    return {
+      pIdx: p.idx,
+      name: p.name,
+      color: p.color,
+      largeSum,
+      smallSum,
+      largeList: p.largeFortresses,
+      smallList: p.smallFortresses,
+      sword: p.sword,
+      total: largeSum + smallSum
+    };
+  });
+  rows.sort((a, b) => (b.total - a.total) || (b.sword - a.sword));
+  return rows;
+}
+
+/* ---------- 7. AI BOTS (EASY / NORMAL / HARD) ---------- */
+function scheduleBotIfNeeded() {
+  if (UI.botTimer) { clearTimeout(UI.botTimer); UI.botTimer = null; }
+  if (!G || G.phase !== 'deployment') return;
+  if (G.isOnline && !P2P.isHost) return;
+  const p = G.players[G.currentPlayer];
+  if (!p || !p.isBot) return;
+  UI.botTimer = setTimeout(() => runBotStep(p.idx), 650);
+}
+
+function evaluateGroupingForBot(pIdx, g, diff) {
+  const t = G.territories[g.terrId];
+  const myCur = getMilitaryPower(t, pIdx);
+  const deployAmt = Math.min(g.soldiers, totalRemainingToDeploy(G.players[pIdx]));
+  const myNew = myCur + deployAmt;
+  let maxOpp = 0;
+  for (let i = 0; i < G.playerCount; i++) {
+    if (i !== pIdx) maxOpp = Math.max(maxOpp, getMilitaryPower(t, i));
+  }
+  let score = t.fortressValue * 1.4 + deployAmt * 2.2;
+  if (myNew > maxOpp && myCur <= maxOpp) score += t.fortressValue * 2.4;
+  else if (myNew === maxOpp) score += t.fortressValue * 0.9;
+  else if (myCur > maxOpp + 2) score -= 4;
+
+  if (diff === 'hard') {
+    const adjHigh = getNeighbors(t.id).filter(nid => {
+      const nt = G.territories[nid];
+      return nt.fortressValue > t.fortressValue && playerHasPresence(nt, pIdx);
+    }).length;
+    score += adjHigh * 3.8 + deployAmt * 1.5;
+  }
+  if (diff === 'easy') score += (Math.random() * 14 - 7);
+  return score;
+}
+
+function findBotTacticalMove(pIdx) {
+  const avail = G.tacticalDisplay.filter(c => !c.used && canUseTacticalCard(pIdx, c.id));
+  if (avail.length === 0) return null;
+  const T = G.territories;
+  for (const slot of avail) {
+    const cid = slot.id;
+    if (cid === 8) {
+      let best = null;
+      T.forEach(t => {
+        for (let oi = 0; oi < G.playerCount; oi++) {
+          if (oi !== pIdx && t.soldiers[oi] >= 1) {
+            if (!best || t.fortressValue > best.val) best = { val: t.fortressValue, payload: { cardId: 8, target: t.id, oppIdx: oi } };
+          }
+        }
+      });
+      if (best && best.val >= 7) return best.payload;
+    }
+    if (cid === 7) {
+      const ownTerrs = T.filter(t => t.soldiers[pIdx] >= 1).sort((a, b) => b.fortressValue - a.fortressValue);
+      if (ownTerrs.length) return { cardId: 7, to: ownTerrs[0].id };
+    }
+    if (cid === 6 && T[0].fortressValue >= 8) {
+      const moves = getNeighbors(0).filter(nid => T[nid].soldiers[pIdx] >= 1).map(nid => ({ from: nid, count: Math.min(2, T[nid].soldiers[pIdx]) }));
+      if (moves.length) return { cardId: 6, moves };
+    }
+    if (cid === 1) {
+      const src = T.find(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id).some(nid => T[nid].fortressValue > t.fortressValue));
+      if (src) {
+        const dst = getNeighbors(src.id).sort((a, b) => T[b].fortressValue - T[a].fortressValue)[0];
+        return { cardId: 1, from: src.id, to: dst };
+      }
+    }
+  }
+  return null;
+}
+
+function runBotStep(pIdx) {
+  if (!G || G.phase !== 'deployment' || G.currentPlayer !== pIdx) return;
+  const p = G.players[pIdx];
+  const diff = p.botDiff || 'normal';
+
+  if (G.turnDice === null) {
+    if (!G.tacticalLocked && !p.cardUsed && p.stock <= 11 && p.stock >= 3 && Math.random() < (diff === 'hard' ? 0.42 : diff === 'normal' ? 0.25 : 0.1)) {
+      const cardPayload = findBotTacticalMove(pIdx);
+      if (cardPayload) {
+        handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: cardPayload });
+        return;
+      }
+    }
+    handleAction({ type: 'ROLL_DICE', playerIdx: pIdx });
+    return;
+  }
+
+  const groups = getDiceGroupings(G.turnDice);
+  const scored = groups.map(g => ({ g, score: evaluateGroupingForBot(pIdx, g, diff) })).sort((a, b) => b.score - a.score);
+  const rerollThreshold = diff === 'hard' ? 20 : diff === 'normal' ? 15 : 10;
+  if (!G.turnRerolled && scored[0].score < rerollThreshold && scored[0].g.soldiers === 1) {
+    handleAction({ type: 'REROLL_DICE', playerIdx: pIdx });
+    return;
+  }
+
+  const chosen = scored[0].g;
+  const deployCommander = G.advanced && p.commanderStock > 0 && (G.territories[chosen.terrId].fortressValue >= 7 || p.stock <= 5);
+  handleAction({ type: 'CONFIRM_DEPLOY', playerIdx: pIdx, groupIdx: chosen.idx, deployCommander });
+}
+
+/* ---------- 8. REAL ONLINE P2P (PeerJS WebRTC) ---------- */
+const P2P = (() => {
+  let peer = null;
+  let isHost = false;
+  let roomCode = '';
+  let myName = '';
+  let hostConn = null;
+  let conns = {};
+  let lobbyPlayers = [];
+
+  const ICE_CFG = {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' }
+    ]
+  };
+
+  function genCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function showOnlineErr(msg) {
+    const el = document.getElementById('onlineError');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+  function clearOnlineErr() { document.getElementById('onlineError').classList.add('hidden'); }
+
+  function cleanup() {
+    Object.values(conns).forEach(c => { try { c.close(); } catch (e) {} });
+    conns = {};
+    if (hostConn) { try { hostConn.close(); } catch (e) {} hostConn = null; }
+    if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+    isHost = false; roomCode = ''; lobbyPlayers = [];
+    document.getElementById('hudRoomPill').classList.add('hidden');
+  }
+
+  function createRoom(name, advanced) {
+    clearOnlineErr();
+    if (typeof Peer === 'undefined') {
+      showOnlineErr('ไม่พบไลบรารี PeerJS (โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต)');
+      return;
+    }
+    cleanup();
+    isHost = true;
+    myName = name.trim() || 'ผู้สร้างห้อง';
+    roomCode = genCode();
+    UI.onlineCfg.advanced = advanced;
+
+    peer = new Peer('odyssey-wog-' + roomCode, { config: ICE_CFG });
+    peer.on('open', () => {
+      lobbyPlayers = [{ id: 'host', name: myName, colorIdx: 0, isBot: false, commanderId: COMMANDERS[0].id, connected: true }];
+      openLobbyUI();
+      renderLobby();
+    });
+    peer.on('connection', conn => {
+      conn.on('data', data => onHostReceive(conn, data));
+      conn.on('close', () => {
+        const lp = lobbyPlayers.find(p => p.id === conn.peer);
+        if (lp) lp.connected = false;
+        if (G) {
+          const gp = G.players.find(p => p.name === (lp && lp.name));
+          if (gp) { gp.connected = false; addLog(`⚠️ ${gp.name} ขาดการเชื่อมต่อชั่วคราว (สามารถกลับเข้าห้องด้วยชื่อเดิมได้)`); broadcastState(); renderGame(); }
+        } else {
+          broadcastLobby(); renderLobby();
+        }
+      });
+    });
+    peer.on('error', err => showOnlineErr('เกิดข้อผิดพลาดการสร้างห้อง P2P: ' + (err.type || err.message)));
+  }
+
+  function joinRoom(name, code) {
+    clearOnlineErr();
+    if (typeof Peer === 'undefined') {
+      showOnlineErr('ไม่พบไลบรารี PeerJS (โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต)');
+      return;
+    }
+    const clean = code.trim().toUpperCase();
+    if (clean.length !== 5) { showOnlineErr('กรุณากรอกรหัสห้องให้ครบ 5 ตัวอักษร'); return; }
+    cleanup();
+    isHost = false;
+    myName = name.trim() || 'ผู้เข้าร่วม';
+    roomCode = clean;
+
+    peer = new Peer(undefined, { config: ICE_CFG });
+    peer.on('open', () => {
+      hostConn = peer.connect('odyssey-wog-' + roomCode, { reliable: true });
+      hostConn.on('open', () => { hostConn.send({ type: 'join', name: myName }); });
+      hostConn.on('data', data => onGuestReceive(data));
+      hostConn.on('close', () => {
+        showGameError('การเชื่อมต่อกับผู้สร้างห้องขาดหาย สามารถเข้าร่วมใหม่ด้วยชื่อเดิมและรหัสห้องเดิมได้');
+      });
+      hostConn.on('error', () => showOnlineErr('ไม่สามารถเชื่อมต่อไปยังห้อง ' + roomCode + ' ได้'));
+    });
+    peer.on('error', err => showOnlineErr('ไม่พบห้อง ' + roomCode + ' หรือการเชื่อมต่อขัดข้อง (' + (err.type || 'error') + ')'));
+  }
+
+  function onHostReceive(conn, data) {
+    if (!data || !data.type) return;
+    if (data.type === 'join') {
+      const joinName = (data.name || 'ผู้เล่น').trim().slice(0, 18);
+      if (G) {
+        const existingIdx = G.players.findIndex(p => !p.isBot && p.name === joinName);
+        if (existingIdx >= 0) {
+          conns[conn.peer] = conn;
+          const lp = lobbyPlayers.find(p => p.name === joinName);
+          if (lp) { lp.id = conn.peer; lp.connected = true; }
+          G.players[existingIdx].connected = true;
+          addLog(`🔗 ${joinName} เชื่อมต่อกลับเข้าสู่สนามรบแล้ว`);
+          conn.send({ type: 'start', state: G, yourIdx: existingIdx });
+          broadcastState();
+          renderGame();
+          return;
+        }
+        conn.send({ type: 'reject', reason: 'เกมเริ่มไปแล้ว หากต้องการเชื่อมต่อใหม่กรุณาใช้ชื่อเดิมของคุณ' });
+        return;
+      }
+
+      let lp = lobbyPlayers.find(p => !p.isBot && p.name === joinName);
+      if (lp) {
+        lp.id = conn.peer; lp.connected = true;
+      } else {
+        if (lobbyPlayers.length >= 4) {
+          conn.send({ type: 'reject', reason: 'ห้องเต็มแล้ว (สูงสุด 4 ผู้เล่น)' });
+          return;
+        }
+        const usedColors = new Set(lobbyPlayers.map(p => p.colorIdx));
+        const freeColor = [0, 1, 2, 3].find(c => !usedColors.has(c)) ?? 0;
+        lp = { id: conn.peer, name: joinName, colorIdx: freeColor, isBot: false, commanderId: COMMANDERS[lobbyPlayers.length % COMMANDERS.length].id, connected: true };
+        lobbyPlayers.push(lp);
+      }
+      conns[conn.peer] = conn;
+      broadcastLobby();
+      renderLobby();
+    } else if (data.type === 'pick_commander') {
+      const lp = lobbyPlayers.find(p => p.id === conn.peer);
+      if (lp && COMMANDERS.some(c => c.id === data.commanderId)) {
+        lp.commanderId = data.commanderId;
+        broadcastLobby(); renderLobby();
+      }
+    } else if (data.type === 'action' && G) {
+      const lpIdx = lobbyPlayers.findIndex(p => p.id === conn.peer);
+      if (lpIdx >= 0 && data.action) {
+        data.action.playerIdx = lpIdx;
+        data.action.expectedSeq = data.seq;
+        handleAction(data.action, true);
+      }
+    }
+  }
+
+  function onGuestReceive(data) {
+    if (!data || !data.type) return;
+    if (data.type === 'reject') {
+      showOnlineErr(data.reason || 'ไม่สามารถเข้าห้องได้');
+      cleanup();
+    } else if (data.type === 'lobby') {
+      lobbyPlayers = data.players;
+      UI.onlineCfg.advanced = data.advanced;
+      openLobbyUI();
+      renderLobby();
+    } else if (data.type === 'start') {
+      G = data.state;
+      UI.mode = 'online';
+      UI.localPlayerIdx = data.yourIdx;
+      UI.wizard = null;
+      showScreen('screenGame');
+      renderGame();
+    } else if (data.type === 'state') {
+      G = data.state;
+      renderGame();
+    }
+  }
+
+  function broadcastLobby() {
+    const msg = { type: 'lobby', players: lobbyPlayers, advanced: UI.onlineCfg.advanced };
+    Object.values(conns).forEach(c => { if (c.open) c.send(msg); });
+  }
+
+  function broadcastState() {
+    const msg = { type: 'state', state: G };
+    Object.values(conns).forEach(c => { if (c.open) c.send(msg); });
+  }
+
+  function startOnlineMatch() {
+    if (!isHost || lobbyPlayers.length < 2) {
+      showOnlineErr('ต้องมีผู้เล่นอย่างน้อย 2 คน (หรือเพิ่มบอท AI) จึงจะเริ่มเกมได้');
+      return;
+    }
+    G = createInitialGameState(lobbyPlayers.map(p => ({
+      name: p.name, colorIdx: p.colorIdx, isBot: p.isBot, botDiff: 'normal', commanderId: p.commanderId, connected: p.connected
+    })), { advanced: UI.onlineCfg.advanced, isOnline: true, roomCode });
+    UI.mode = 'online';
+    UI.localPlayerIdx = 0;
+    UI.wizard = null;
+
+    lobbyPlayers.forEach((lp, idx) => {
+      if (!lp.isBot && lp.id !== 'host' && conns[lp.id] && conns[lp.id].open) {
+        conns[lp.id].send({ type: 'start', state: G, yourIdx: idx });
+      }
+    });
+    showScreen('screenGame');
+    renderGame();
+    scheduleBotIfNeeded();
+  }
+
+  function addBotToLobby() {
+    if (!isHost || lobbyPlayers.length >= 4) return;
+    const usedColors = new Set(lobbyPlayers.map(p => p.colorIdx));
+    const freeColor = [0, 1, 2, 3].find(c => !usedColors.has(c)) ?? 0;
+    const bName = BOT_KINGDOM_NAMES[lobbyPlayers.length % BOT_KINGDOM_NAMES.length] + ' (AI)';
+    lobbyPlayers.push({ id: 'bot-' + Date.now(), name: bName, colorIdx: freeColor, isBot: true, commanderId: COMMANDERS[lobbyPlayers.length % COMMANDERS.length].id, connected: true });
+    broadcastLobby(); renderLobby();
+  }
+
+  function selectMyCommander(cmdId) {
+    if (isHost) {
+      lobbyPlayers[0].commanderId = cmdId;
+      broadcastLobby(); renderLobby();
+    } else if (hostConn && hostConn.open) {
+      hostConn.send({ type: 'pick_commander', commanderId: cmdId });
+    }
+  }
+
+  return {
+    get isHost() { return isHost; },
+    get roomCode() { return roomCode; },
+    get lobbyPlayers() { return lobbyPlayers; },
+    get myName() { return myName; },
+    createRoom, joinRoom, cleanup, startOnlineMatch, addBotToLobby, selectMyCommander,
+    broadcastState,
+    sendToHost: msg => { if (hostConn && hostConn.open) hostConn.send(msg); }
+  };
+})();
+
+/* ---------- 9. ILLUSTRATED SVG MAP RENDERER ---------- */
+function renderMapSvg() {
+  const svg = document.getElementById('mapSvg');
+  if (!G) return;
+
+  const selectableSet = new Set(UI.wizard && UI.wizard.selectable ? UI.wizard.selectable : []);
+  const selectedSet = new Set(UI.wizard && UI.wizard.selected ? UI.wizard.selected : []);
+  const activeWarTerrId = (G.phase === 'war')
+    ? (G.territories.find(t => t.fortressValue === G.warOrderValue)?.id ?? -1)
+    : -1;
+
+  let diceTargetId = -1;
+  if (G.phase === 'deployment' && G.turnDice && isLocalTurn()) {
+    const grp = getDiceGroupings(G.turnDice)[UI.selectedGroupIdx];
+    if (grp) diceTargetId = grp.terrId;
+  }
+
+  let html = `
+    <defs>
+      <radialGradient id="seaGrad" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#1d5f82"/>
+        <stop offset="100%" stop-color="#0b283d"/>
+      </radialGradient>
+      <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e9ddc2"/>
+        <stop offset="100%" stop-color="#cdb78f"/>
+      </linearGradient>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f7da88"/>
+        <stop offset="100%" stop-color="#b88425"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="900" height="540" fill="url(#seaGrad)"/>
+    <g opacity="0.14" stroke="#9ad4f5" stroke-width="1.2" fill="none">
+      <path d="M 30 90 Q 90 78 150 90 T 270 90"/>
+      <path d="M 650 70 Q 720 58 790 70 T 880 70"/>
+      <path d="M 40 495 Q 110 482 180 495 T 320 495"/>
+      <path d="M 590 505 Q 670 492 750 505 T 880 505"/>
+      <circle cx="845" cy="60" r="26"/>
+      <path d="M845 28 L845 92 M813 60 L877 60"/>
+    </g>
+    <g fill="url(#landGrad)" opacity="0.22" stroke="#e5be67" stroke-width="1.5">
+      <path d="M 105 185 Q 200 55 460 45 Q 720 55 770 195 Q 765 340 620 415 Q 450 375 265 405 Q 115 355 105 185 Z"/>
+      <ellipse cx="135" cy="445" rx="72" ry="44"/>
+      <ellipse cx="435" cy="465" rx="78" ry="42"/>
+      <ellipse cx="775" cy="445" rx="74" ry="44"/>
+    </g>
+  `;
+
+  html += '<g class="routes">';
+  ADJACENCY_EDGES.forEach(e => {
+    const ta = G.territories[e.a], tb = G.territories[e.b];
+    if (e.type === 'land') {
+      html += `<line x1="${ta.x}" y1="${ta.y}" x2="${tb.x}" y2="${tb.y}" stroke="#d7a855" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>`;
+      html += `<line x1="${ta.x}" y1="${ta.y}" x2="${tb.x}" y2="${tb.y}" stroke="#fff3d1" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.65"/>`;
+    } else {
+      html += `<line x1="${ta.x}" y1="${ta.y}" x2="${tb.x}" y2="${tb.y}" stroke="#7dd3fc" stroke-width="2.6" stroke-dasharray="6 6" opacity="0.72"/>`;
+    }
+  });
+  html += '</g>';
+
+  G.territories.forEach(t => {
+    const isSel = selectedSet.has(t.id);
+    const isPick = selectableSet.has(t.id);
+    const isDice = diceTargetId === t.id;
+    const isBattle = activeWarTerrId === t.id;
+    const cls = [
+      'terr-node',
+      (isPick || isDice) ? 'terr-selectable' : '',
+      isSel ? 'terr-selected' : '',
+      isBattle ? 'terr-battle' : '',
+      t.resolved ? 'terr-resolved' : ''
+    ].join(' ');
+
+    const rx = t.capital ? 66 : 58;
+    const ry = t.capital ? 42 : 37;
+    const ownerColor = (t.winnerIdx !== null) ? G.players[t.winnerIdx].color.hex : '#f4ecdc';
+    const fill = t.resolved
+      ? (t.winnerIdx !== null ? ownerColor : '#64748b')
+      : (t.capital ? '#fff6db' : '#f4ecdc');
+    const textFill = t.resolved ? '#ffffff' : '#182430';
+
+    html += `<g class="${cls}" data-tid="${t.id}" transform="translate(${t.x},${t.y})">`;
+    html += `<ellipse cx="0" cy="4" rx="${rx}" ry="${ry}" fill="rgba(0,0,0,0.34)"/>`;
+    html += `<ellipse class="terr-ring" cx="0" cy="0" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${t.capital ? '#c9973b' : '#7c5230'}" stroke-width="${t.capital ? 3.5 : 2.5}"/>`;
+
+    const fFill = t.hasLargeFortress ? 'url(#goldGrad)' : '#475569';
+    html += `<g transform="translate(${-rx + 12}, ${-ry + 8})">
+      <circle r="16" fill="${fFill}" stroke="#1a232e" stroke-width="2"/>
+      <text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="${t.hasLargeFortress ? '#1c1304' : '#cbd5e1'}">${t.fortressValue}</text>
+    </g>`;
+
+    if (t.capital) {
+      html += `<text x="${rx - 14}" y="${-ry + 13}" text-anchor="middle" font-size="14">🏛️</text>`;
+    }
+
+    html += `<text y="-9" text-anchor="middle" font-size="11.5" font-weight="800" fill="${textFill}">${t.name}</text>`;
+
+    const activeEntries = [];
+    for (let i = 0; i < G.playerCount; i++) {
+      const s = t.soldiers[i];
+      const r = t.reinforcements[i];
+      const hasCmd = G.advanced && G.players[i].commanderTerr === t.id;
+      if (s > 0 || r > 0 || hasCmd) {
+        activeEntries.push({ pIdx: i, s, r, hasCmd, hex: G.players[i].color.hex, ink: G.players[i].color.ink });
+      }
+    }
+
+    if (activeEntries.length === 0) {
+      html += `<text y="14" text-anchor="middle" font-size="10" fill="${t.resolved ? '#e2e8f0' : '#7a8694'}">${t.resolved ? 'ตัดสินแล้ว' : 'ว่าง'}</text>`;
+    } else {
+      const pillW = activeEntries.length > 2 ? 32 : 40;
+      const totalW = activeEntries.length * (pillW + 4) - 4;
+      activeEntries.forEach((e, idx) => {
+        const px = -totalW / 2 + idx * (pillW + 4);
+        const label = `${e.s}${e.r > 0 ? '+' + e.r : ''}${e.hasCmd ? '👑' : ''}`;
+        html += `<g transform="translate(${px}, 3)">
+          <rect width="${pillW}" height="20" rx="10" fill="${e.hex}" stroke="#ffffff" stroke-width="1.3"/>
+          <text x="${pillW / 2}" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="${e.ink}">${label}</text>
+        </g>`;
+      });
+    }
+
+    html += `</g>`;
+  });
+
+  svg.innerHTML = html;
+  svg.querySelectorAll('.terr-node').forEach(node => {
+    node.addEventListener('click', () => onTerritoryClick(Number(node.getAttribute('data-tid'))));
+  });
+}
+
+/* ---------- 10. INTERACTIVE WIZARD FOR 12 CARDS & 6 COMMANDERS ---------- */
+function startCardWizard(cardId) {
+  clearGameError();
+  if (!isLocalTurn() || !canUseTacticalCard(G.currentPlayer, cardId)) return;
+  const pIdx = G.currentPlayer;
+  const T = G.territories;
+  const card = TACTICAL_CARDS.find(c => c.id === cardId);
+
+  const w = { kind: 'card', cardId, title: `🃏 ${card.name}`, step: 1, data: {}, selectable: [], selected: [] };
+
+  if (cardId === 1) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารของคุณอย่างน้อย 1 นาย';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1).map(t => t.id);
+  } else if (cardId === 2) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารของคุณอย่างน้อย 2 นาย (เชื่อมต่อทางบก)';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id, 'land').length > 0).map(t => t.id);
+  } else if (cardId === 3) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารของคุณอย่างน้อย 2 นาย (เชื่อมต่อทางทะเล)';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 2 && getNeighbors(t.id, 'sea').length > 0).map(t => t.id);
+  } else if (cardId === 4) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารของคุณอย่างน้อย 2 นาย เพื่อย้ายครึ่งหนึ่ง (ปัดลง)';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 2).map(t => t.id);
+  } else if (cardId === 5) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารของคุณอย่างน้อย 1 นาย';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1).map(t => t.id);
+  } else if (cardId === 6) {
+    w.prompt = 'กำหนดจำนวนทหารจากดินแดนรอบนครโอลิมเปียที่จะเคลื่อนพลเข้าบุก';
+    w.data.moves = {};
+    getNeighbors(0).forEach(nid => { if (T[nid].soldiers[pIdx] > 0) w.data.moves[nid] = T[nid].soldiers[pIdx]; });
+    w.canConfirm = true;
+  } else if (cardId === 7) {
+    w.prompt = 'เลือกดินแดนที่คุณมีทหารอยู่แล้ว เพื่อวางทหารเพิ่ม 1 นายจากคลัง';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1).map(t => t.id);
+  } else if (cardId === 8) {
+    w.prompt = 'เลือกดินแดนที่มีทหารคู่แข่ง เพื่อแทนที่ด้วยทหารของคุณ 1 นาย';
+    w.selectable = T.filter(t => t.soldiers.some((c, i) => i !== pIdx && c >= 1)).map(t => t.id);
+  } else if (cardId === 9) {
+    w.prompt = 'เลือกดินแดนที่คุณมีทหารอยู่และมีทหารคู่แข่ง เพื่อเนรเทศคู่แข่ง 1 นาย';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1 && t.soldiers.some((c, i) => i !== pIdx && c >= 1)).map(t => t.id);
+  } else if (cardId === 10) {
+    w.prompt = 'เลือกดินแดนต้นทางที่มีทหารคู่แข่ง (ติดกับดินแดนที่มีทหารของคุณ)';
+    w.selectable = T.filter(t => t.soldiers.some((c, i) => i !== pIdx && c >= 1) && getNeighbors(t.id).some(nid => T[nid].soldiers[pIdx] >= 1)).map(t => t.id);
+  } else if (cardId === 11) {
+    w.prompt = 'เลือกดินแดนที่มีทหารของคุณ ≥1 และทหารคู่แข่งรวม ≥2 นาย';
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1 && t.soldiers.reduce((s, c, i) => i === pIdx ? s : s + c, 0) >= 2).map(t => t.id);
+  } else if (cardId === 12) {
+    w.prompt = 'คลิกเลือกดินแดนเพื่อถอนทหารของคุณกลับคลัง 2 นาย (คลิกซ้ำได้หากมี ≥2 นาย)';
+    w.data.picks = [];
+    w.selectable = T.filter(t => t.soldiers[pIdx] >= 1).map(t => t.id);
+  }
+
+  UI.wizard = w;
+  renderGame();
+}
+
+function startCommanderWizard() {
+  clearGameError();
+  const pIdx = G.currentPlayer;
+  if (!isLocalTurn() || !canUseCommanderAbility(pIdx)) return;
+  const p = G.players[pIdx];
+  const cmd = COMMANDERS.find(c => c.id === p.commanderId);
+  const cTid = p.commanderTerr;
+  const T = G.territories;
+
+  const w = { kind: 'commander', cmdId: p.commanderId, title: `${cmd.icon} ${cmd.name}`, data: {}, selectable: [], selected: [cTid], canConfirm: true };
+
+  if (p.commanderId === 'thunder') {
+    w.prompt = `จัดสรรทหารจาก${T[cTid].name} (สูงสุด ${Math.min(3, T[cTid].soldiers[pIdx])} นาย) ไปดินแดนข้างเคียงทางบก:`;
+    w.data.alloc = {};
+    getNeighbors(cTid, 'land').forEach(nid => { w.data.alloc[nid] = 0; });
+  } else if (p.commanderId === 'queen') {
+    w.prompt = 'เลือกดินแดนข้างเคียงที่จะย้ายแม่ทัพไป:';
+    w.selectable = getNeighbors(cTid);
+    w.data.bringSoldier = T[cTid].soldiers[pIdx] >= 1;
+    w.canConfirm = false;
+  } else if (p.commanderId === 'shadow') {
+    w.prompt = `เลือกคู่แข่งใน${T[cTid].name} และจัดสรรทหารที่จะขับไล่ (สูงสุด 3 นาย):`;
+    const opps = [];
+    for (let i = 0; i < G.playerCount; i++) if (i !== pIdx && T[cTid].soldiers[i] > 0) opps.push(i);
+    w.data.oppIdx = opps[0];
+    w.data.alloc = {};
+    getNeighbors(cTid).forEach(nid => { w.data.alloc[nid] = 0; });
+  } else if (p.commanderId === 'warden') {
+    w.prompt = `วางทหารจากคลัง (สูงสุด ${Math.min(3, p.stock)} นาย, ไม่เกิน 2 นาย/ดินแดน) รอบ${T[cTid].name}:`;
+    w.data.alloc = {};
+    getNeighbors(cTid).forEach(nid => { w.data.alloc[nid] = 0; });
+  } else if (p.commanderId === 'mariner') {
+    w.prompt = `เคลื่อนหน่วยรบทางทะเลจาก${T[cTid].name} (รวมไม่เกิน 3 หน่วย):`;
+    w.data.alloc = {};
+    w.data.moveCmdTo = '';
+    getNeighbors(cTid, 'sea').forEach(nid => { w.data.alloc[nid] = 0; });
+  } else if (p.commanderId === 'olympus') {
+    w.prompt = `เลือกแทนที่ทหารคู่แข่งได้สูงสุด ${Math.min(2, p.stock)} ดินแดนข้างเคียง:`;
+    w.data.picks = [];
+  }
+
+  UI.wizard = w;
+  renderGame();
+}
+
+function onTerritoryClick(tid) {
+  if (!UI.wizard) return;
+  const w = UI.wizard;
+  const pIdx = G.currentPlayer;
+  const T = G.territories;
+  if (!w.selectable.includes(tid)) return;
+
+  if (w.kind === 'commander' && w.cmdId === 'queen') {
+    handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { to: tid, bringSoldier: !!w.data.bringSoldier && T[G.players[pIdx].commanderTerr].soldiers[pIdx] >= 1 } });
+    return;
+  }
+
+  const cid = w.cardId;
+  if (cid === 1 || cid === 2 || cid === 3 || cid === 4 || cid === 5) {
+    if (w.step === 1) {
+      w.data.from = tid;
+      w.step = 2;
+      w.selected = [tid];
+      if (cid === 2) w.selectable = getNeighbors(tid, 'land');
+      else if (cid === 3) w.selectable = getNeighbors(tid, 'sea');
+      else if (cid === 5) w.selectable = T.filter(t => t.id !== tid && t.soldiers[pIdx] >= 1).map(t => t.id);
+      else w.selectable = getNeighbors(tid);
+      w.prompt = `เลือกดินแดนปลายทางจาก ${T[tid].name}`;
+      renderGame();
+    } else {
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: cid, from: w.data.from, to: tid } });
+    }
+  } else if (cid === 7) {
+    handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 7, to: tid } });
+  } else if (cid === 8) {
+    const opps = [];
+    for (let i = 0; i < G.playerCount; i++) if (i !== pIdx && T[tid].soldiers[i] >= 1) opps.push(i);
+    if (opps.length === 1) {
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 8, target: tid, oppIdx: opps[0] } });
+    } else {
+      w.data.target = tid; w.data.opps = opps; w.selected = [tid]; w.selectable = [];
+      w.prompt = `เลือกคู่แข่งที่จะถูกแทนที่ใน ${T[tid].name}`;
+      renderGame();
+    }
+  } else if (cid === 9 || cid === 10) {
+    if (w.step === 1) {
+      w.data.from = tid;
+      w.step = 2;
+      w.selected = [tid];
+      const opps = [];
+      for (let i = 0; i < G.playerCount; i++) if (i !== pIdx && T[tid].soldiers[i] >= 1) opps.push(i);
+      w.data.oppIdx = opps[0];
+      w.data.opps = opps;
+      w.selectable = cid === 9 ? getNeighbors(tid) : getNeighbors(tid).filter(nid => T[nid].soldiers[pIdx] >= 1);
+      w.prompt = `เลือกดินแดนปลายทางสำหรับทหารคู่แข่งจาก ${T[tid].name}`;
+      renderGame();
+    } else {
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: cid, from: w.data.from, to: tid, oppIdx: w.data.oppIdx } });
+    }
+  } else if (cid === 11) {
+    if (w.step === 1) {
+      w.data.from = tid;
+      w.step = 2;
+      w.selected = [tid];
+      const list = [];
+      for (let i = 0; i < G.playerCount; i++) {
+        if (i !== pIdx) for (let k = 0; k < T[tid].soldiers[i]; k++) list.push(i);
+      }
+      w.data.oppPicks = [list[0], list[1]];
+      w.selectable = getNeighbors(tid);
+      w.prompt = `เลือกดินแดนข้างเคียงปลายทาง (ย้ายทหารของคุณ 1 + คู่แข่ง 2 นาย)`;
+      renderGame();
+    } else {
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 11, from: w.data.from, to: tid, oppPicks: w.data.oppPicks } });
+    }
+  } else if (cid === 12) {
+    w.data.picks.push(tid);
+    w.selected = w.data.picks.slice();
+    if (w.data.picks.length === 2) {
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 12, picks: w.data.picks } });
+    } else {
+      w.prompt = `เลือกแล้ว 1 นาย (${T[tid].name}) — เลือกดินแดนอีก 1 นายเพื่อถอนกลับคลัง`;
+      w.selectable = T.filter(t => t.soldiers[pIdx] - (t.id === tid ? 1 : 0) >= 1).map(t => t.id);
+      renderGame();
+    }
+  }
+}
+
+function renderWizardUI() {
+  const box = document.getElementById('wizardBox');
+  const confirmBtn = document.getElementById('wizardConfirmBtn');
+  const extras = document.getElementById('wizardExtras');
+  if (!UI.wizard) { box.classList.add('hidden'); return; }
+
+  const w = UI.wizard;
+  const pIdx = G.currentPlayer;
+  const T = G.territories;
+  box.classList.remove('hidden');
+  document.getElementById('wizardTitle').textContent = w.title;
+  document.getElementById('wizardPrompt').textContent = w.prompt;
+  extras.innerHTML = '';
+  confirmBtn.classList.toggle('hidden', !w.canConfirm);
+
+  if (w.kind === 'card' && w.cardId === 6) {
+    Object.keys(w.data.moves).forEach(nid => {
+      const t = T[nid];
+      const max = t.soldiers[pIdx];
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin:4px 0;';
+      row.innerHTML = `<span>${t.name} (มี ${max})</span><input type="number" min="0" max="${max}" value="${w.data.moves[nid]}" style="width:62px;padding:4px;border-radius:6px;border:1px solid var(--border);">`;
+      row.querySelector('input').addEventListener('change', e => {
+        w.data.moves[nid] = Math.max(0, Math.min(max, Number(e.target.value) || 0));
+      });
+      extras.appendChild(row);
+    });
+  }
+
+  if (w.kind === 'card' && w.cardId === 8 && w.data.opps) {
+    w.data.opps.forEach(oi => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-marble btn-sm'; b.style.marginRight = '6px';
+      b.textContent = G.players[oi].name;
+      b.onclick = () => handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 8, target: w.data.target, oppIdx: oi } });
+      extras.appendChild(b);
+    });
+  }
+
+  if (w.kind === 'card' && (w.cardId === 9 || w.cardId === 10) && w.step === 2 && w.data.opps && w.data.opps.length > 1) {
+    const sel = document.createElement('select');
+    sel.className = 'select';
+    w.data.opps.forEach(oi => {
+      const opt = document.createElement('option');
+      opt.value = oi; opt.textContent = 'ทหารของ: ' + G.players[oi].name;
+      if (oi === w.data.oppIdx) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = e => { w.data.oppIdx = Number(e.target.value); };
+    extras.appendChild(sel);
+  }
+
+  if (w.kind === 'commander') {
+    const cTid = G.players[pIdx].commanderTerr;
+    if (w.cmdId === 'queen') {
+      if (T[cTid].soldiers[pIdx] >= 1) {
+        const lbl = document.createElement('label');
+        lbl.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;';
+        lbl.innerHTML = `<input type="checkbox" ${w.data.bringSoldier ? 'checked' : ''}> ย้ายทหารของคุณ 1 นายตามแม่ทัพไปด้วย`;
+        lbl.querySelector('input').onchange = e => { w.data.bringSoldier = e.target.checked; };
+        extras.appendChild(lbl);
+      }
+    } else if (w.cmdId === 'thunder' || w.cmdId === 'warden' || w.cmdId === 'shadow' || w.cmdId === 'mariner') {
+      if (w.cmdId === 'shadow') {
+        const sel = document.createElement('select');
+        sel.className = 'select'; sel.style.marginBottom = '6px';
+        for (let i = 0; i < G.playerCount; i++) {
+          if (i !== pIdx && T[cTid].soldiers[i] > 0) {
+            const opt = document.createElement('option');
+            opt.value = i; opt.textContent = `${G.players[i].name} (มี ${T[cTid].soldiers[i]} นาย)`;
+            if (i === w.data.oppIdx) opt.selected = true;
+            sel.appendChild(opt);
+          }
+        }
+        sel.onchange = e => { w.data.oppIdx = Number(e.target.value); };
+        extras.appendChild(sel);
+      }
+      if (w.cmdId === 'mariner') {
+        const sel = document.createElement('select');
+        sel.className = 'select'; sel.style.marginBottom = '6px';
+        sel.innerHTML = `<option value="">ไม่ย้ายแม่ทัพ</option>` + getNeighbors(cTid, 'sea').map(nid => `<option value="${nid}">ย้ายแม่ทัพไป ${T[nid].name}</option>`).join('');
+        sel.value = w.data.moveCmdTo;
+        sel.onchange = e => { w.data.moveCmdTo = e.target.value; };
+        extras.appendChild(sel);
+      }
+      const maxPer = w.cmdId === 'warden' ? 2 : 3;
+      Object.keys(w.data.alloc).forEach(nid => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin:4px 0;';
+        row.innerHTML = `<span>→ ${T[nid].name}</span><input type="number" min="0" max="${maxPer}" value="${w.data.alloc[nid]}" style="width:62px;padding:4px;border-radius:6px;border:1px solid var(--border);">`;
+        row.querySelector('input').onchange = e => { w.data.alloc[nid] = Math.max(0, Math.min(maxPer, Number(e.target.value) || 0)); };
+        extras.appendChild(row);
+      });
+    } else if (w.cmdId === 'olympus') {
+      getNeighbors(cTid).forEach(nid => {
+        for (let oi = 0; oi < G.playerCount; oi++) {
+          if (oi !== pIdx && T[nid].soldiers[oi] >= 1) {
+            const checked = w.data.picks.some(pk => pk.terrId === nid && pk.oppIdx === oi);
+            const lbl = document.createElement('label');
+            lbl.style.cssText = 'display:flex;align-items:center;gap:6px;margin:4px 0;font-size:12px;';
+            lbl.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''}> แทนที่ ${G.players[oi].name} ที่ ${T[nid].name}`;
+            lbl.querySelector('input').onchange = e => {
+              w.data.picks = w.data.picks.filter(pk => pk.terrId !== nid);
+              if (e.target.checked) w.data.picks.push({ terrId: nid, oppIdx: oi });
+            };
+            extras.appendChild(lbl);
+          }
+        }
+      });
+    }
+  }
+}
+
+/* ---------- 11. SCREEN & GAME UI RENDERING ---------- */
+function showScreen(id) {
+  ['screenMenu', 'screenSoloSetup', 'screenOnline', 'screenGame', 'screenVictory'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+  document.getElementById('btnHome').classList.toggle('hidden', id === 'screenMenu');
+}
+
+function isLocalTurn() {
+  if (!G || G.phase !== 'deployment') return false;
+  const cp = G.players[G.currentPlayer];
+  if (cp.isBot) return false;
+  if (G.isOnline) return G.currentPlayer === UI.localPlayerIdx;
+  return true;
+}
+
+function showGameError(msg) {
+  const el = document.getElementById('gameError');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function clearGameError() {
+  document.getElementById('gameError').classList.add('hidden');
+}
+
+function renderGame() {
+  if (!G) return;
+  if (G.phase === 'finished') {
+    renderVictoryScreen();
+    showScreen('screenVictory');
+    return;
+  }
+
+  const pill = document.getElementById('hudRoomPill');
+  if (G.isOnline && G.roomCode) {
+    pill.textContent = 'ห้อง: ' + G.roomCode;
+    pill.classList.remove('hidden');
+  } else {
+    pill.classList.add('hidden');
+  }
+
+  const strip = document.getElementById('playersStrip');
+  strip.innerHTML = G.players.map(p => {
+    const isTurn = G.phase === 'deployment' && G.currentPlayer === p.idx;
+    const done = totalRemainingToDeploy(p) === 0;
+    const cmdName = (G.advanced && p.commanderId) ? COMMANDERS.find(c => c.id === p.commanderId)?.name : '';
+    const largePts = p.largeFortresses.reduce((a, b) => a + b, 0);
+    const smallPts = p.smallFortresses.reduce((a, b) => a + b, 0);
+    return `
+      <div class="p-chip ${isTurn ? 'active-turn' : ''} ${done && G.phase === 'deployment' ? 'done' : ''}">
+        <div class="p-head">
+          <div class="p-name">
+            <span class="p-dot" style="background:${p.color.hex}"></span>
+            <span>${p.name}${G.isOnline && p.idx === UI.localPlayerIdx ? ' (คุณ)' : ''}</span>
+          </div>
+          ${p.sword > 0 ? `<span class="sword-badge">🗡️ ${p.sword}</span>` : ''}
+        </div>
+        <div class="p-stats">
+          <span>🛡️ คลัง: <b>${p.stock}</b>${p.commanderStock ? '+👑' : ''}</span>
+          ${G.phase === 'war' ? `<span>🏰 แต้ม: <b>${largePts + smallPts}</b></span>` : `<span>🃏 ${p.cardUsed ? 'ใช้แล้ว' : 'พร้อม'}</span>`}
+          ${cmdName ? `<span style="color:#ffd86b;">👑 ${cmdName}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('phaseBadge').textContent = G.phase === 'deployment' ? 'เฟส 1: ระดมพล' : `เฟส 2: สงคราม (ป้อม ${G.warOrderValue})`;
+  document.getElementById('swordPoolText').textContent = G.swordPool.length ? `🗡️ ดาบคงเหลือ: ${G.swordPool.join(', ')}` : '🗡️ แจกดาบครบแล้ว';
+  document.getElementById('reinfPoolText').textContent = `🛡️ กำลังเสริมคงเหลือ: ${G.reinfPool}`;
+
+  renderMapSvg();
+
+  const deployUi = document.getElementById('deployUi');
+  const warUi = document.getElementById('warUi');
+  const tacticalPanel = document.getElementById('tacticalPanel');
+
+  if (G.phase === 'deployment') {
+    deployUi.classList.remove('hidden');
+    warUi.classList.add('hidden');
+    tacticalPanel.classList.remove('hidden');
+
+    const cp = G.players[G.currentPlayer];
+    const myTurn = isLocalTurn();
+    document.getElementById('turnTitle').textContent = myTurn ? `ตาของคุณ: ${cp.name}` : `กำลังรอ: ${cp.name}`;
+    document.getElementById('turnSub').textContent = G.turnDice ? 'เลือกจับคู่ลูกเต๋าเพื่อส่งกำลัง' : 'ทอยลูกเต๋า หรือ ใช้การ์ดกลยุทธ์';
+
+    const diceBoxes = document.querySelectorAll('#diceStage .die-box');
+    const groups = G.turnDice ? getDiceGroupings(G.turnDice) : null;
+    const selG = groups ? groups[UI.selectedGroupIdx] : null;
+    diceBoxes.forEach((el, i) => {
+      el.classList.remove('in-pair', 'single-die');
+      if (!G.turnDice) {
+        el.innerHTML = '?';
+      } else {
+        const isRem = selG && selG.rem === i;
+        el.classList.add(isRem ? 'single-die' : 'in-pair');
+        el.innerHTML = `${G.turnDice[i]}<span class="die-tag">${isRem ? 'จำนวน' : 'ดินแดน'}</span>`;
+      }
+    });
+
+    document.getElementById('btnRollDice').disabled = !myTurn || G.turnDice !== null || !!UI.wizard;
+    document.getElementById('btnRerollDice').disabled = !myTurn || G.turnDice === null || G.turnRerolled;
+    document.getElementById('rerollTag').textContent = G.turnRerolled ? 'ใช้สิทธิ์ทอยใหม่แล้ว' : 'ทอยใหม่ได้ 1 ครั้ง';
+
+    const grpWrap = document.getElementById('diceGroupingWrap');
+    if (G.turnDice && myTurn) {
+      grpWrap.classList.remove('hidden');
+      const list = document.getElementById('diceGroupsList');
+      list.innerHTML = groups.map(g => {
+        const actual = Math.min(g.soldiers, totalRemainingToDeploy(cp));
+        return `
+          <button type="button" class="group-opt ${g.idx === UI.selectedGroupIdx ? 'selected' : ''}" data-gidx="${g.idx}">
+            <span><b>(${G.turnDice[g.pair[0]]} + ${G.turnDice[g.pair[1]]} = ${g.sum})</b> → ${g.terrName}</span>
+            <span style="color:var(--aegean);font-weight:800;">ลูกที่เหลือ ${G.turnDice[g.rem]} → +${actual} หน่วย</span>
+          </button>
+        `;
+      }).join('');
+      list.querySelectorAll('.group-opt').forEach(btn => {
+        btn.onclick = () => { UI.selectedGroupIdx = Number(btn.getAttribute('data-gidx')); renderGame(); };
+      });
+
+      const cmdToggleWrap = document.getElementById('deployCmdToggleWrap');
+      cmdToggleWrap.classList.toggle('hidden', !(G.advanced && cp.commanderStock > 0));
+    } else {
+      grpWrap.classList.add('hidden');
+    }
+
+    const cmdWrap = document.getElementById('commanderActionWrap');
+    if (G.advanced && myTurn) {
+      cmdWrap.classList.remove('hidden');
+      const cmd = COMMANDERS.find(c => c.id === cp.commanderId);
+      const legal = canUseCommanderAbility(G.currentPlayer);
+      document.getElementById('cmdStatusText').textContent = cp.commanderUsed ? 'ใช้ไปแล้ว' : (cp.commanderTerr === null ? 'รอส่งแม่ทัพลงสนาม' : (legal ? 'พร้อมใช้งาน' : 'เงื่อนไขยังไม่ครบ'));
+      const btn = document.getElementById('btnUseCommander');
+      btn.disabled = !legal || !!UI.wizard;
+      btn.innerHTML = `<span>${cmd.icon} ${cmd.name}</span><span style="font-size:11px;color:var(--aegean);">ใช้พลัง</span>`;
+    } else {
+      cmdWrap.classList.add('hidden');
+    }
+
+    document.getElementById('tacticalStatusTag').textContent = G.tacticalLocked
+      ? '🔒 ปิดใช้งานแล้ว (มีผู้เล่นส่งทหารครบ)'
+      : (cp.cardUsed ? 'คุณใช้การ์ดไปแล้วในเกมนี้' : 'เลือกก่อนทอยลูกเต๋า');
+    const cList = document.getElementById('tacticalCardsList');
+    cList.innerHTML = G.tacticalDisplay.map(slot => {
+      const card = TACTICAL_CARDS.find(c => c.id === slot.id);
+      const legal = myTurn && canUseTacticalCard(G.currentPlayer, slot.id);
+      const isAct = UI.wizard && UI.wizard.kind === 'card' && UI.wizard.cardId === slot.id;
+      return `
+        <button type="button" class="t-card ${isAct ? 'active-card' : ''}" data-cid="${slot.id}" ${(!legal || slot.used) ? 'disabled' : ''}>
+          <div class="t-card-title">
+            <span>${card.name}</span>
+            <span style="font-size:11px;color:${slot.used ? '#94a3b8' : (legal ? '#2f7d4c' : '#b84a32')};">${slot.used ? 'ถูกใช้แล้ว' : (legal ? 'ใช้ได้' : 'เงื่อนไขไม่ครบ')}</span>
+          </div>
+          <div class="t-card-desc">${card.desc}</div>
+        </button>
+      `;
+    }).join('');
+    cList.querySelectorAll('.t-card').forEach(btn => {
+      btn.onclick = () => startCardWizard(Number(btn.getAttribute('data-cid')));
+    });
+
+    renderWizardUI();
+  } else if (G.phase === 'war') {
+    deployUi.classList.add('hidden');
+    warUi.classList.remove('hidden');
+    tacticalPanel.classList.add('hidden');
+
+    const nextTerr = G.territories.find(t => t.fortressValue === G.warOrderValue);
+    document.getElementById('turnTitle').textContent = 'เฟสที่ 2: สงครามตัดสินป้อมปราการ';
+    document.getElementById('turnSub').textContent = 'ลำดับป้อม 2 → 12';
+    document.getElementById('warProgressText').textContent = `สมรภูมิถัดไป: ป้อม ${G.warOrderValue}`;
+
+    if (G.lastBattle) {
+      const lb = G.lastBattle;
+      document.getElementById('warTerrTitle').textContent = `⚔️ ผลสมรภูมิ: ${lb.terrName} (ป้อม ${lb.value})`;
+      if (lb.empty) {
+        document.getElementById('warSummaryText').textContent = 'ไม่มีทหารประจำการในดินแดนนี้ — เก็บป้อมปราการออก ไม่มีผู้รับรางวัล';
+        document.getElementById('warBreakdown').innerHTML = '';
+        document.getElementById('warChainNote').textContent = '';
+      } else {
+        const wName = G.players[lb.winnerIdx].name;
+        const rNote = lb.runnerUpIdx !== null ? ` • รองชนะเลิศ: ${G.players[lb.runnerUpIdx].name} (+${lb.smallValue} แต้มป้อมเล็ก)` : '';
+        document.getElementById('warSummaryText').textContent = `🏆 ผู้ชนะ: ${wName} ครองป้อมใหญ่ ${lb.value} แต้ม${rNote}`;
+        document.getElementById('warBreakdown').innerHTML = lb.contenders.map((c, idx) => `
+          <div class="battle-row ${idx === 0 ? 'winner' : ''}">
+            <span><span class="p-dot" style="background:${G.players[c.pIdx].color.hex};display:inline-block;margin-right:6px;"></span>${G.players[c.pIdx].name}</span>
+            <span>พลัง <b>${c.power}</b> (ทหาร ${c.soldiers}${c.reinf ? ' + เสริม ' + c.reinf : ''}${c.cmdBonus ? ' + แม่ทัพ 2' : ''}) • ดาบ ${c.sword}</span>
+          </div>
+        `).join('');
+        document.getElementById('warChainNote').textContent = lb.chainTargets.length
+          ? `⚡ กำลังเสริมลูกโซ่ส่งสู่: ${lb.chainTargets.map(ct => `${ct.terrName} (+${ct.amt})`).join(' • ')}`
+          : 'ไม่มีดินแดนข้างเคียงที่เข้าเงื่อนไขกำลังเสริมลูกโซ่';
+      }
+    } else {
+      document.getElementById('warTerrTitle').textContent = `⚔️ พร้อมเปิดฉากรบที่ ${nextTerr ? nextTerr.name : ''} (ป้อม ${G.warOrderValue})`;
+      document.getElementById('warSummaryText').textContent = 'กดปุ่มด้านล่างเพื่อตัดสินสมรภูมิทีละดินแดนและดูผลกำลังเสริมลูกโซ่';
+      document.getElementById('warBreakdown').innerHTML = '';
+      document.getElementById('warChainNote').textContent = '';
+    }
+
+    const canStepWar = !G.isOnline || P2P.isHost;
+    document.getElementById('btnNextBattle').disabled = !canStepWar;
+    document.getElementById('btnAutoWar').disabled = !canStepWar;
+    document.getElementById('btnNextBattle').textContent = `⚔️ ตัดสิน ${nextTerr ? nextTerr.name : ''} (ป้อม ${G.warOrderValue})`;
+  }
+
+  document.getElementById('battleLog').innerHTML = G.log.map(line => `<div class="log-item">${line}</div>`).join('');
+}
+
+function renderVictoryScreen() {
+  const rows = computeScores();
+  const champ = rows[0];
+  document.getElementById('victoryHeadline').textContent = `🏆 ${champ.name} เป็นผู้พิชิตแห่งโอลิมปัส!`;
+  document.getElementById('victorySub').textContent = `คะแนนรวมสูงสุด ${champ.total} แต้ม (ป้อมใหญ่ ${champ.largeSum} + ป้อมเล็ก ${champ.smallSum} • เหรียญดาบค่า ${champ.sword})`;
+
+  const tbody = document.querySelector('#finalScoreTable tbody');
+  tbody.innerHTML = rows.map((r, i) => `
+    <tr style="${i === 0 ? 'background:#fff6d9;font-weight:700;' : ''}">
+      <td>#${i + 1}</td>
+      <td><span class="p-dot" style="background:${r.color.hex};display:inline-block;margin-right:6px;"></span>${r.name}</td>
+      <td class="num">${r.largeSum} <span style="font-size:11px;color:var(--muted);">(${r.largeList.join(', ') || '-'})</span></td>
+      <td class="num">${G.useSmallFortress ? `${r.smallSum} <span style="font-size:11px;color:var(--muted);">(${r.smallList.join(', ') || '-'})</span>` : 'ไม่ใช้'}</td>
+      <td class="num">🗡️ ${r.sword}</td>
+      <td class="num" style="font-size:16px;font-weight:900;color:var(--aegean-deep);">${r.total}</td>
+    </tr>
+  `).join('');
+}
+
+function stopWarAuto() {
+  if (UI.warAutoTimer) { clearInterval(UI.warAutoTimer); UI.warAutoTimer = null; }
+  const b = document.getElementById('btnAutoWar');
+  if (b) b.textContent = '⏩ ดำเนินอัตโนมัติ';
+}
+
+/* ---------- 12. SETUP & LOBBY UI HELPERS ---------- */
+function renderSoloSetupUI() {
+  const c = UI.soloCfg;
+  const colorGroup = document.getElementById('soloColorGroup');
+  colorGroup.innerHTML = PLAYER_COLORS.map((col, idx) => `
+    <button type="button" class="seg-btn ${c.colorIdx === idx ? 'active' : ''}" data-cidx="${idx}" style="${c.colorIdx === idx ? `background:${col.hex};border-color:${col.hex};color:${col.ink};` : ''}">
+      <span class="p-dot" style="background:${col.hex};display:inline-block;margin-right:4px;"></span>${col.name.split('แห่ง')[0]}
+    </button>
+  `).join('');
+  colorGroup.querySelectorAll('button').forEach(b => {
+    b.onclick = () => { UI.soloCfg.colorIdx = Number(b.dataset.cidx); renderSoloSetupUI(); };
+  });
+
+  const smallText = c.count >= 3 ? 'ใช้ป้อมเล็ก (ครึ่งหนึ่งของป้อมใหญ่ ปัดลง)' : 'ไม่ใช้ป้อมเล็ก';
+  const cardNum = c.count === 2 ? 3 : c.count === 3 ? 4 : 5;
+  const swords = c.count === 2 ? '1, 2' : c.count === 3 ? '1, 2, 3' : '1, 2, 3, 4';
+  document.getElementById('soloSetupSummary').innerHTML =
+    `<b>สรุปกติกา ${c.count} ผู้เล่น:</b> ${smallText} • เหรียญดาบค่า ${swords} • เปิดการ์ดกลยุทธ์ ${cardNum} ใบ • กำลังเสริมลูกโซ่ +${c.count === 2 ? 1 : 2} หน่วย`;
+
+  const cmdWrap = document.getElementById('soloCommanderWrap');
+  cmdWrap.classList.toggle('hidden', !c.advanced);
+  if (c.advanced) {
+    const grid = document.getElementById('soloCommanderGrid');
+    grid.innerHTML = COMMANDERS.map(cm => `
+      <button type="button" class="cmd-card ${c.commanderId === cm.id ? 'selected' : ''}" data-cmid="${cm.id}">
+        <h4>${cm.icon} ${cm.name}</h4>
+        <p>${cm.desc}</p>
+      </button>
+    `).join('');
+    grid.querySelectorAll('.cmd-card').forEach(b => {
+      b.onclick = () => { UI.soloCfg.commanderId = b.dataset.cmid; renderSoloSetupUI(); };
+    });
+  }
+}
+
+function openLobbyUI() {
+  document.getElementById('onlineEntry').classList.add('hidden');
+  document.getElementById('onlineLobbyRoom').classList.remove('hidden');
+  document.getElementById('lobbyRoomCode').textContent = P2P.roomCode;
+  document.getElementById('hudRoomPill').textContent = 'ห้อง: ' + P2P.roomCode;
+  document.getElementById('hudRoomPill').classList.remove('hidden');
+}
+
+function renderLobby() {
+  const list = P2P.lobbyPlayers;
+  document.getElementById('lobbyCount').textContent = list.length;
+  document.getElementById('lobbyModeTag').textContent = UI.onlineCfg.advanced ? '👑 โหมดขั้นสูง (แม่ทัพ)' : '⚔️ โหมดมาตรฐาน';
+  document.getElementById('lobbyPlayersList').innerHTML = list.map((p, idx) => {
+    const col = PLAYER_COLORS[p.colorIdx];
+    const cm = COMMANDERS.find(c => c.id === p.commanderId);
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="status-dot ${p.connected ? '' : 'off'}"></span>
+          <span class="p-dot" style="background:${col.hex}"></span>
+          <b>${p.name}</b>
+          ${idx === 0 ? '<span style="font-size:11px;color:var(--gold-dark);font-weight:700;">(Host)</span>' : ''}
+        </div>
+        <div style="font-size:12px;color:var(--muted);">
+          ${UI.onlineCfg.advanced && cm ? `${cm.icon} ${cm.name}` : col.name}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('hostControls').classList.toggle('hidden', !P2P.isHost);
+  document.getElementById('guestWaitNote').classList.toggle('hidden', P2P.isHost);
+  document.getElementById('addBotLobbyBtn').disabled = list.length >= 4;
+
+  const cmdWrap = document.getElementById('lobbyCommanderWrap');
+  cmdWrap.classList.toggle('hidden', !UI.onlineCfg.advanced);
+  if (UI.onlineCfg.advanced) {
+    const me = list.find(p => p.name === P2P.myName) || list[0];
+    const grid = document.getElementById('lobbyCommanderGrid');
+    grid.innerHTML = COMMANDERS.map(cm => `
+      <button type="button" class="cmd-card ${me && me.commanderId === cm.id ? 'selected' : ''}" data-cmid="${cm.id}">
+        <h4>${cm.icon} ${cm.name}</h4>
+        <p>${cm.desc}</p>
+      </button>
+    `).join('');
+    grid.querySelectorAll('.cmd-card').forEach(b => {
+      b.onclick = () => P2P.selectMyCommander(b.dataset.cmid);
+    });
+  }
+}
+
+/* ---------- 13. EVENT BINDINGS & INIT ---------- */
+function bindSeg(groupId, onPick) {
+  const g = document.getElementById(groupId);
+  g.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.onclick = () => {
+      g.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      onPick(btn.dataset.val);
+    };
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
+
+  document.getElementById('btnBgm').onclick = () => {
+    const on = Sound.toggleBgm();
+    document.getElementById('btnBgm').textContent = on ? '🎵 BGM: เปิด' : '🎵 BGM: ปิด';
+  };
+
+  const openRules = () => document.getElementById('rulesModal').classList.remove('hidden');
+  document.getElementById('btnRules').onclick = openRules;
+  document.getElementById('menuTutorialBtn').onclick = openRules;
+  document.getElementById('closeRulesBtn').onclick = () => document.getElementById('rulesModal').classList.add('hidden');
+  document.getElementById('rulesModal').onclick = e => { if (e.target.id === 'rulesModal') e.target.classList.add('hidden'); };
+
+  const goHome = () => {
+    stopWarAuto();
+    if (UI.botTimer) clearTimeout(UI.botTimer);
+    P2P.cleanup();
+    G = null; UI.wizard = null;
+    document.getElementById('onlineEntry').classList.remove('hidden');
+    document.getElementById('onlineLobbyRoom').classList.add('hidden');
+    showScreen('screenMenu');
+  };
+  document.getElementById('btnHome').onclick = goHome;
+  document.getElementById('backFromSolo').onclick = goHome;
+  document.getElementById('backFromOnline').onclick = goHome;
+  document.getElementById('btnVictoryMenu').onclick = goHome;
+
+  document.getElementById('goSoloBtn').onclick = () => { renderSoloSetupUI(); showScreen('screenSoloSetup'); };
+  document.getElementById('goOnlineBtn').onclick = () => { showScreen('screenOnline'); };
+
+  bindSeg('soloCountGroup', v => { UI.soloCfg.count = Number(v); renderSoloSetupUI(); });
+  bindSeg('soloDiffGroup', v => { UI.soloCfg.diff = v; });
+  bindSeg('soloAdvGroup', v => { UI.soloCfg.advanced = v === '1'; renderSoloSetupUI(); });
+  bindSeg('onlineAdvGroup', v => { UI.onlineCfg.advanced = v === '1'; });
+
+  document.getElementById('startSoloGameBtn').onclick = () => {
+    const name = document.getElementById('soloName').value.trim() || 'อาณาจักรเฮลลาส';
+    const c = UI.soloCfg;
+    const availColors = [0, 1, 2, 3].filter(i => i !== c.colorIdx);
+    const availCmds = shuffle(COMMANDERS.map(cm => cm.id).filter(id => id !== c.commanderId));
+    const players = [{ name, colorIdx: c.colorIdx, isBot: false, commanderId: c.commanderId }];
+    for (let i = 1; i < c.count; i++) {
+      players.push({
+        name: BOT_KINGDOM_NAMES[i - 1],
+        colorIdx: availColors[i - 1],
+        isBot: true,
+        botDiff: c.diff,
+        commanderId: availCmds[i - 1]
+      });
+    }
+    G = createInitialGameState(players, { advanced: c.advanced, isOnline: false });
+    UI.mode = 'solo';
+    UI.localPlayerIdx = 0;
+    UI.wizard = null;
+    showScreen('screenGame');
+    renderGame();
+    scheduleBotIfNeeded();
+  };
+
+  document.getElementById('createRoomBtn').onclick = () => {
+    P2P.createRoom(document.getElementById('hostNameInput').value, UI.onlineCfg.advanced);
+  };
+  document.getElementById('joinRoomBtn').onclick = () => {
+    P2P.joinRoom(document.getElementById('guestNameInput').value, document.getElementById('joinCodeInput').value);
+  };
+  document.getElementById('leaveLobbyBtn').onclick = goHome;
+  document.getElementById('addBotLobbyBtn').onclick = () => P2P.addBotToLobby();
+  document.getElementById('startOnlineGameBtn').onclick = () => P2P.startOnlineMatch();
+
+  document.getElementById('copyCodeBtn').onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(P2P.roomCode).catch(() => {});
+    document.getElementById('copyCodeBtn').textContent = '✓ คัดลอกรหัสแล้ว';
+    setTimeout(() => { document.getElementById('copyCodeBtn').textContent = '📋 คัดลอกรหัส'; }, 1500);
+  };
+  document.getElementById('copyLinkBtn').onclick = () => {
+    const url = location.href.split('?')[0] + '?room=' + P2P.roomCode;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    document.getElementById('copyLinkBtn').textContent = '✓ คัดลอกลิงก์แล้ว';
+    setTimeout(() => { document.getElementById('copyLinkBtn').textContent = '🔗 คัดลอกลิงก์เชิญ'; }, 1500);
+  };
+
+  document.getElementById('btnRollDice').onclick = () => {
+    clearGameError();
+    document.querySelectorAll('.die-box').forEach(d => { d.classList.remove('rolling'); void d.offsetWidth; d.classList.add('rolling'); });
+    handleAction({ type: 'ROLL_DICE', playerIdx: G.currentPlayer });
+  };
+  document.getElementById('btnRerollDice').onclick = () => {
+    clearGameError();
+    document.querySelectorAll('.die-box').forEach(d => { d.classList.remove('rolling'); void d.offsetWidth; d.classList.add('rolling'); });
+    handleAction({ type: 'REROLL_DICE', playerIdx: G.currentPlayer });
+  };
+  document.getElementById('btnConfirmDeploy').onclick = () => {
+    clearGameError();
+    const deployCommander = document.getElementById('deployCmdCheckbox').checked;
+    document.getElementById('deployCmdCheckbox').checked = false;
+    handleAction({ type: 'CONFIRM_DEPLOY', playerIdx: G.currentPlayer, groupIdx: UI.selectedGroupIdx, deployCommander });
+  };
+
+  document.getElementById('btnUseCommander').onclick = () => startCommanderWizard();
+  document.getElementById('wizardCancelBtn').onclick = () => { UI.wizard = null; clearGameError(); renderGame(); };
+  document.getElementById('wizardConfirmBtn').onclick = () => {
+    if (!UI.wizard) return;
+    const w = UI.wizard;
+    const pIdx = G.currentPlayer;
+    if (w.kind === 'card' && w.cardId === 6) {
+      const moves = Object.entries(w.data.moves).map(([from, count]) => ({ from: Number(from), count: Number(count) })).filter(m => m.count > 0);
+      handleAction({ type: 'TACTICAL_CARD', playerIdx: pIdx, payload: { cardId: 6, moves } });
+    } else if (w.kind === 'commander') {
+      if (w.cmdId === 'thunder') {
+        const moves = Object.entries(w.data.alloc).map(([to, count]) => ({ to: Number(to), count: Number(count) })).filter(m => m.count > 0);
+        handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { moves } });
+      } else if (w.cmdId === 'shadow') {
+        const moves = Object.entries(w.data.alloc).map(([to, count]) => ({ to: Number(to), count: Number(count) })).filter(m => m.count > 0);
+        handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { oppIdx: w.data.oppIdx, moves } });
+      } else if (w.cmdId === 'warden') {
+        const places = Object.entries(w.data.alloc).map(([to, count]) => ({ to: Number(to), count: Number(count) })).filter(m => m.count > 0);
+        handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { places } });
+      } else if (w.cmdId === 'mariner') {
+        const moves = Object.entries(w.data.alloc).map(([to, count]) => ({ to: Number(to), count: Number(count) })).filter(m => m.count > 0);
+        const moveCmdTo = w.data.moveCmdTo === '' ? null : Number(w.data.moveCmdTo);
+        handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { moves, moveCmdTo } });
+      } else if (w.cmdId === 'olympus') {
+        handleAction({ type: 'COMMANDER_ABILITY', playerIdx: pIdx, payload: { targets: w.data.picks } });
+      }
+    }
+  };
+
+  document.getElementById('btnNextBattle').onclick = () => {
+    handleAction({ type: 'RESOLVE_NEXT_BATTLE', playerIdx: UI.localPlayerIdx });
+  };
+  document.getElementById('btnAutoWar').onclick = () => {
+    if (UI.warAutoTimer) {
+      stopWarAuto();
+    } else {
+      document.getElementById('btnAutoWar').textContent = '⏸️ หยุดชั่วคราว';
+      handleAction({ type: 'RESOLVE_NEXT_BATTLE', playerIdx: UI.localPlayerIdx });
+      UI.warAutoTimer = setInterval(() => {
+        if (!G || G.phase !== 'war') { stopWarAuto(); return; }
+        handleAction({ type: 'RESOLVE_NEXT_BATTLE', playerIdx: UI.localPlayerIdx });
+      }, 1150);
+    }
+  };
+
+  document.getElementById('btnPlayAgain').onclick = () => {
+    if (UI.mode === 'solo') {
+      renderSoloSetupUI();
+      showScreen('screenSoloSetup');
+    } else {
+      goHome();
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const autoRoom = params.get('room');
+  if (autoRoom && autoRoom.length === 5) {
+    document.getElementById('joinCodeInput').value = autoRoom.toUpperCase();
+    showScreen('screenOnline');
+  }
+
+  renderSoloSetupUI();
+});
+</script>
+</body>
+</html>
